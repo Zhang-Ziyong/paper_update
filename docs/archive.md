@@ -1,30 +1,31 @@
-# 历史论文归档 (2026.12.11)
+# 历史论文归档 (2026.12.12)
 
 > 所有历史论文完整归档，按分类展示
 
 <details>
 <summary>分类目录</summary>
 <ol>
-<li><a href='#slam'>SLAM (419篇)</a></li>
-<li><a href='#sfm'>SFM (184篇)</a></li>
+<li><a href='#slam'>SLAM (420篇)</a></li>
+<li><a href='#sfm'>SFM (186篇)</a></li>
 <li><a href='#image-matching'>Image Matching (89篇)</a></li>
 <li><a href='#obstacle-avoidance'>Obstacle Avoidance (192篇)</a></li>
 <li><a href='#navigation'>Navigation (210篇)</a></li>
 <li><a href='#motion-planning'>Motion Planning (313篇)</a></li>
-<li><a href='#sensor-calibration'>Sensor Calibration (152篇)</a></li>
+<li><a href='#sensor-calibration'>Sensor Calibration (153篇)</a></li>
 <li><a href='#vlm'>VLM (20篇)</a></li>
-<li><a href='#robot-vlm'>Robot VLM (619篇)</a></li>
+<li><a href='#robot-vlm'>Robot VLM (632篇)</a></li>
 <li><a href='#robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (74篇)</a></li>
 <li><a href='#robot-vpr'>Robot VPR (29篇)</a></li>
 </ol>
 </details>
 
-<h2 id='slam'>SLAM (419篇)</h2>
+<h2 id='slam'>SLAM (420篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-10</td><td>Quantised GBP: Information Theoretic Compression For Multi-Robot Communication<br><a href='http://arxiv.org/pdf/2612.17096'>论文</a></td><td>本文针对多机器人SLAM中高斯置信传播连续消息高度相关、通信冗余显著的问题，提出一种仅依赖本地信息的在线量化压缩方案。◆ 利用预测分布对消息进行在线预测与量化，使每个传输比特逐步细化消息预测，从而细粒度控制量化误差。◆ 结合参数白化和比特分配技术，在本地信息约束下优化量化资源分配。◆ 在合成多机器人定位问题和公开二维位姿图优化数据集上验证了方法的有效性。实验表明，该方法相对标准GBP减少98%的传输比特，且精度损失很小。该工作为通信受限多机器人系统中的分布式因子图优化提供了高效的信息论压缩思路。</td></tr>
 <tr><td>2026-12-09</td><td>SCALE: Correcting Scale Drift with Contamination-Agnostic Loop Closure in Geometric Foundation-Model SLAM<br><a href='http://arxiv.org/pdf/2612.14392'>论文</a></td><td>本文针对几何基础模型SLAM中由分块Sim(3)对齐引发的尺度漂移，提出无需训练、对错误回环污染不敏感的回环闭合方法SCALE。其核心发现是假回环存在尺度—位姿不对称性：假回环可使位姿误差接近环境尺度，但因外观相似地点物理尺寸相近，对尺度影响较小。
 ◆ 利用该不对称性，不再过滤不可信回环，而是对所有回环候选以闭式解校正尺度漂移，并给出有界的污染偏差。
 ◆ 在校正尺度后，仅用与校正尺度一致的回环候选构建位姿图修正位姿，从而兼顾鲁棒性与精度。
@@ -2542,12 +2543,24 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='sfm'>SFM (184篇)</h2>
+<h2 id='sfm'>SFM (186篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-10</td><td>Adapting Speech Foundation Models for Target-Speaker ASR via Prefix-Based Enrollment-Mixture Attention<br><a href='http://arxiv.org/pdf/2612.17066'>论文</a></td><td>论文系统追问“何种预训练语音基础模型天然适合目标说话人ASR”，并围绕该问题开展适配与评测。  
+◆提出FAME框架，将语音基础模型适配为目标说话人条件表示生成器，并交由冻结大语言模型解码，结构简单有效。  
+◆提出PEMA机制，将注册语音帧前置到混合语音帧，复用预训练自注意力完成双向跨序列交互，且不引入新参数。  
+◆系统比较HuBERT、WavLM、Whisper和AuT，发现WavLM在不同条件方法下稳定优于其他骨干（包括Whisper），并揭示冻结表示效果差、必须适配。  
+◆提出基于转写的说话人错误率SER，与WER互补评估目标说话人选择。  
+实验显示FAME-WavLM在LibriMix和LibriSpeechMix上取得4.64% WER和0.45% SER，六个测试条件WER最低，并在AMI-SDM和NOTSOFAR-1真实会议场景中表现有竞争力。</td></tr>
+<tr><td>2026-12-10</td><td>Unlocking 3D in Video DiTs: Camera Adapters with SfM Supervision<br><a href='http://arxiv.org/pdf/2612.16999'>论文</a></td><td>本文证明大规模视频扩散Transformer蕴含的3D空间先验可被显式用于新视角合成，并以极轻量方式解锁其相机几何能力。
+◆提出并行相机注意力适配器，通过相机感知位置编码把相对相机几何直接注入注意力计算。
+◆提出稀疏对应损失，利用已知相机极线几何验证的稀疏SIFT对应，以InfoNCE目标直接监督适配器的查询—键投影。
+该方法仅在冻结的1.3B参数视频DiT上增加2.7%可训练参数，即可单次端到端从一张或多张输入图像生成最多20个任意角度且几何一致的新视角。
+在SeVA基准的三项划分中两项超越此前所有方法，最高达28.1 dB PSNR，且比专用新视角合成模型更参数高效。
+生成视图的几何一致性还足以支持下游3D高斯泼溅，从单张照片重建3D场景表示。</td></tr>
 <tr><td>2026-12-09</td><td>Learning to find printed layers in concrete point clouds<br><a href='http://arxiv.org/pdf/2612.14293'>论文</a></td><td>该论文针对3D混凝土打印逐层质量评估，提出利用已有手动高度记录和监督学习从对齐SfM点云中识别水平层边界。  
 ◆构建含96次扫描、26个试件、141条内部边界的数据集，并将层边界识别建模为已知层数下的学习任务。  
 ◆使用点云形状剖面与人工高度记录训练Extra-Trees模型，实现打印层边界的自动定位。  
@@ -3721,22 +3734,20 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆ 重识别先用微调MiewID描述子检索候选，并用学习到的相关性分数对照片加权，再以ALIKED与LightGlue局部匹配和RANSAC几何校验重排候选。
 ◆ 用逻辑模型估计个体是否已在图库，并通过最大后验规则在最佳匹配身份与新个体之间决策。
 观察级物种和性别平衡准确率分别达0.97和0.90；开放集重识别归一化准确率在图库含全部历史观察时为0.90，仅含一次观察时为0.83。</td></tr>
-<tr><td>2026-11-24</td><td>Learning Agent States for Latent Action Modeling<br><a href='http://arxiv.org/pdf/2611.32017'>论文</a> | <a href='https://github.com/Mid-Push/Agent-State-LAM'>代码</a></td><td>论文指出，潜在动作模型若在纠缠智能体物理状态与背景、持续外观等视觉上下文的空间中推断动作和预测转移，潜变量会编码与动作无关的信息。为此提出Agent-State LAM，联合学习紧凑的智能体状态表示和建模其转移的潜在动作。
-◆联合学习紧凑智能体状态与潜在动作，使动作推断和前向预测共享同一紧凑状态空间。
-◆提出空间匹配时间判别SMTD，利用冻结局部视觉特征进行空间灵活匹配，并按最强局部匹配为帧打分以区分源帧与邻近帧。
-◆通过让背景和持续外观在帧间仍可匹配而降低其判别性，促使表示聚焦智能体不断演化的物理状态。
+<tr><td>2026-11-24</td><td>Learning Agent States for Latent Action Modeling<br><a href='http://arxiv.org/pdf/2611.32017'>论文</a> | <a href='https://github.com/Mid-Push/Agent-State-LAM'>代码</a></td><td>本文针对潜动作模型在动作推断与转移预测中易将智能体物理状态与背景、持久外观等视觉上下文纠缠的问题，提出Agent-State LAM。该方法联合学习紧凑的智能体状态表示与刻画状态转移的潜动作，并将稠密视觉特征聚合到动作推断和前向预测共享的空间中。
+◆提出联合学习紧凑智能体状态与潜动作的框架，使潜动作建模聚焦于智能体状态转移而非无关视觉信息。
+◆设计空间匹配时间判别SMTD，利用冻结局部视觉特征进行空间灵活匹配，并强调最强局部匹配来区分源帧与邻近帧。
+◆通过SMTD降低背景和持久外观等共享线索的判别性，促使表示捕获智能体不断变化的物理状态。
 实验在干扰控制任务和六个真实机器人视频数据集上验证了动作恢复、下游控制与世界模型预测的改进。</td></tr>
-<tr><td>2026-11-22</td><td>Separating Action Allocation from Image Matching in Visual Token Routing<br><a href='http://arxiv.org/pdf/2611.29477'>论文</a></td><td>论文将视觉token路由中的“动作分配”与“图像匹配”两个因素拆开评估，以解释平均分提升究竟来自更优匹配还是更频繁使用高分辨率。  
-◆ 提出在每类任务内固定动作计数，并将路由分配与同动作、同图像的随机配对比较，从而分离匹配收益与动作频率影响。  
-◆ 发现在ChartQA和TextVQA等权设置下，Qwen2.5-VL-3B/7B均从匹配中获益，但相对任务表的动作频率带来更大损失，7B上分别为1.71点增益和3.95点损失。  
-◆ 通过替换CARES选择的连续分辨率进行检验，发现这种外部选择在7B上也会降低质量。  
-◆ 当请求带有任务标签时，任务表比离散路由器高1.92点，并在完整7B请求上平均节省31.76毫秒。  
-◆ 核心创新是揭示路由收益的关键分解，并说明任务级动作分配表在带标签场景下更有效且更省时。</td></tr>
-<tr><td>2026-11-20</td><td>Which Dwarf Is This? Doppeldwarf-306 and Near-Identical Instance Retrieval<br><a href='http://arxiv.org/pdf/2611.27490'>论文</a></td><td>论文提出Doppeldwarf-306：包含1691张开放许可照片、306尊波兰弗罗茨瓦夫青铜矮人雕像，并记录摄影师信息，以视觉相似系列小雕塑补充以地标为主的实例检索基准。
-◆ 构建近同实例检索数据集，覆盖主题系列中高度相似的小型雕塑，并提供摄影师元信息以支持更真实评测。
-◆ 无需训练，冻结DINOv2最近邻在留一查询中首名命中93.1%，13个骨干、7种预训练范式最佳达94.7%，候选翻倍时准确率仅约降0.8点。
-◆ 模拟手机导览发现“仅比较附近雕像”虽有帮助，但等量随机子采样会高估其价值；置换检验将惩罚归因于真实布局（p=0.005），而位置作为权重可使25米用户场景从93.4%升至98.7%。
-◆ 隐藏查询摄影师时，学习局部特征匹配将DINOv2从81.8%提至85.5%并改善DINOv3；比较前二候选可在90%已知接受率下把未知雕像误接受从38.3%降至19.6%。</td></tr>
+<tr><td>2026-11-22</td><td>Separating Action Allocation from Image Matching in Visual Token Routing<br><a href='http://arxiv.org/pdf/2611.29477'>论文</a></td><td>本文把自适应视觉token路由拆分为“动作分配”和“图像匹配”，以区分平均分提升来自逐图更好匹配还是任务层面更频繁使用高分辨率。作者在每个任务内固定动作计数，并将路由器分配与相同动作和图像的随机配对比较，从而分离两类因素对性能的贡献。
+◆ 提出动作分配与图像匹配的解耦评估框架，发现Qwen2.5-VL-7B在等权ChartQA/TextVQA上匹配带来1.71分增益，但相对任务表的动作频率造成3.95分损失。
+◆ 通过交换CARES选择的连续分辨率验证动作分配本身影响显著，交换后会降低7B质量。
+◆ 当请求带任务标签时，任务表比离散路由器高1.92分，且每个完整7B请求平均节省31.76毫秒，表明任务表是更优且更省时的方案。</td></tr>
+<tr><td>2026-11-20</td><td>Which Dwarf Is This? Doppeldwarf-306 and Near-Identical Instance Retrieval<br><a href='http://arxiv.org/pdf/2611.27490'>论文</a></td><td>本文提出Doppeldwarf-306：一个面向近同系列小雕像的实例检索数据集，含1691张开放许可照片、306尊弗罗茨瓦夫青铜矮人雕像及摄影师标注。无训练DINOv2最近邻在留一查询中首名命中93.1%，13个骨干最佳达94.7%，且候选数翻倍精度约降0.8点。
+◆构建了强调系列内近同实例、并记录摄影师的开放基准，补充以地标为主的检索评测。
+◆验证冻结DINOv2等七类预训练骨干的强基线，并量化候选规模对精度的影响。
+◆发现手机场景按位置过滤不如等量随机子采样，位置惩罚与真实布局显著相关（p=0.005），将位置作权重可在25米模拟用户下把DINOv2从93.4%提至98.7%。
+◆隐藏查询摄影师时，学习局部特征匹配将DINOv2从81.8%提至85.5%并改善DINOv3；比较两个最佳候选可在90%已知接受下把未知雕像误接受从38.3%降至19.6%。</td></tr>
 <tr><td>2026-11-19</td><td>LBW-NPS: A Local Band-Weighted Noise Power Spectrum Loss for Texture-Preserving Low-Dose CT Denoising<br><a href='http://arxiv.org/pdf/2611.25548'>论文</a></td><td>本文提出一种面向低剂量CT去噪的局部频带加权噪声功率谱损失LBW-NPS，在抑制噪声的同时更好地保留参考图像局部纹理。  
 ◆ 以重叠Hann窗局部patch内谱能量比较替代全局池化谱匹配，缓解区域纹理差异被平均忽略的问题。  
 ◆ 每个有效patch对三个频带的加权平方对数能量差进行约束，并与L1重建项联合训练。  
@@ -9031,12 +9042,15 @@ CarMaker高保真仿真结果表明,在直道与弯道多种超车场景下,相�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='sensor-calibration'>Sensor Calibration (152篇)</h2>
+<h2 id='sensor-calibration'>Sensor Calibration (153篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-10</td><td>DebrisBench: Evaluating and Improving Robotic Grasping and Sorting of Construction and Demolition Waste<br><a href='http://arxiv.org/pdf/2612.16100'>论文</a></td><td>本文提出DebrisBench，用1400个保留仿真场景、真实照片识别和识别误差注入仿真，系统评测建筑拆除垃圾的抓取、材料识别与分拣。评测发现零样本视觉语言模型单件/堆叠识别最高仅77.5%/66.4%，家用与几何训练的抓取规划器对垃圾清除率最高仅69.6%/88.1%，远低于oracle的96.8%。为此作者提出一种深度仅抓取规划方法，加入失败尝试记忆、仿真训练的成功预测网络，并从抓取中在线推断夹爪摩擦和手眼标定误差。该方法把清除率从84.8%提升至94.3%，加网络后达95.6%；拒绝高风险抓取时以98%成功率清除90.9%，复杂条件下接受抓取成功率从65%升至92%，真机清除84件中的83件。
+◆构建首个面向建筑拆除垃圾堆的抓取—识别—分拣一体化评测基准DebrisBench，并量化识别误差对分拣的影响。
+◆提出融合失败记忆、仿真成功预测与在线参数推断的深度仅抓取规划改进方法，显著提升复杂垃圾堆中的清除率和抓取成功率。</td></tr>
 <tr><td>2026-12-09</td><td>Rig Attention: Training-Free Multi-Camera Video Generation<br><a href='http://arxiv.org/pdf/2612.14551'>论文</a></td><td>本文提出Rig Attention（RigAttn），一种无需训练的多相机视频生成机制，将相机标定作为生成输入，解决文生视频扩散模型缺乏多相机rig概念、跨视角不一致的问题。
 ◆ 每个相机运行冻结模型副本，并在自注意力中读取相邻相机token，将其RoPE位置按光线在当前相机画面的落点重新分配并延伸到边界外。
 ◆ 该设计使每个视角保持全分辨率视频和独立prompt或条件，同时即使相机间无共享像素也能形成统一场景。
@@ -10141,12 +10155,83 @@ CarMaker高保真仿真结果表明,在直道与弯道多种超车场景下,相�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='robot-vlm'>Robot VLM (619篇)</h2>
+<h2 id='robot-vlm'>Robot VLM (632篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-10</td><td>SEAL: An Auditable Evidence-Bottleneck Pipeline for Surgical Video Question Answering<br><a href='http://arxiv.org/pdf/2612.17180'>论文</a></td><td>论文提出SEAL，一种显式证据瓶颈管线，将手术视频问答从视频问题对直接黑盒映射改为可审计的三阶段过程，使证据选择、审计与答案生成均可检查。
+◆ 将手术视频片段的原始视觉表示转化为结构化语义证据和任务专用特征组，为后续审计提供可解释的证据单元。
+◆ 设计问题感知证据审计模块，在语义与特征两个层面评估每条证据对当前问题的相关性、可靠性和特征效用，并生成可检查的结构线索。
+◆ 让结构线索在答案生成前产生并直接参与VLM答案生成，实现以审计证据引导推理，而非仅做事后解释。
+在CataractVQA和PSI-AVA上，SEAL整体性能稳定提升，较最强微调基线总体准确率最高提升7.74个百分点、总体F1最高提升11.48个百分点，并跨答案模型和输入模态有效。</td></tr>
+<tr><td>2026-12-10</td><td>DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation<br><a href='http://arxiv.org/pdf/2612.17071'>论文</a></td><td>DriveVerse提出一种智能体化驾驶世界模型，核心是实现安全关键场景自主生成、闭环仿真与策略评估的一体化。
+◆ 以共享harness集成VLM子智能体、交通执行层和可控多视角视频生成器，形成统一的生成、仿真与评估框架。
+◆ 设计内部交互闭环，将事件编排、在线参与者控制、状态更新与多视角视频合成耦合，使世界随交互演化。
+◆ 设计外部精炼闭环，利用参考轨迹约束的可解性评估和经验记忆指导安全关键场景构建。
+◆ 构建DriveVerse Benchmark，包含90个基于Waymo的复合交通冲突场景及成功参考轨迹，并公开流程与基准。
+在720次闭环rollout中八种驾驶策略配置成功率仅20%–50%，暴露显著能力差距，并验证了在线控制、参考策略能力和经验引导场景精炼的有效性。</td></tr>
+<tr><td>2026-12-10</td><td>SOPAN: Turning Scene Understanding into Aerial Object Navigation<br><a href='http://arxiv.org/pdf/2612.16723'>论文</a></td><td>SOPAN面向空中目标导航，把场景理解与导航决策通过“有目的的调查”连接起来，使无人机能在陌生环境中寻找并抵达语言描述目标。
+◆ 提出证据驱动的搜索假设，将上下文与局部线索转化为带显式空间支持和观察目的的调查，支持在缺乏可靠目标检测时的局部检查。
+◆ 提出意图条件的空间构建，将调查转化为可行的飞行与观察目标，统一支持探索、检查和接近。
+◆ 在目标选择前先构建搜索目标，使视觉语言模型能依据预测观察条件和移动成本比较具体观察选项。
+◆ 无需导航策略训练，仅用冻结视觉语言模型即实现UAV-ON上45.84%成功率与32.89% SPL，显著超过已有结果。</td></tr>
+<tr><td>2026-12-10</td><td>REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation<br><a href='http://arxiv.org/pdf/2612.16579'>论文</a></td><td>本文研究任务条件的手内重抓取：给定工具用途和当前抓取，先判断现有抓取是否支持后续使用，若不支持则在手内调整。作者提出REUSE系统及含锤子、铅笔、剪刀的仿真基准，并以“后续使用是否成功”评估每一步。
+◆ 将“抓取是否适合指定用途”的判定与手内重抓取结合，突破只做任务导向抓取或给定目标重定向的局限。
+◆ 用模拟器谓词标注抓取状态，微调视觉语言模型融合第三人称与腕部视角进行用途适配判断。
+◆ 设计从最终使用反向链式训练的强化学习教师，完成抓取、重抓取和使用，并蒸馏为视觉语言动作策略。
+◆ 构建三工具基准并验证判断优先策略：判断后接近oracle，铅笔依赖腕部视角，剪刀则始终开颚更优。</td></tr>
+<tr><td>2026-12-10</td><td>Adaptive Fast-Slow UAV Navigation with Scene Complexity Awareness<br><a href='http://arxiv.org/pdf/2612.16456'>论文</a></td><td>本文针对UAV-VLN中统一使用复杂VLM推理导致延迟和算力浪费的问题，提出一种自适应快慢导航框架。
+◆ 将高层航点决策与低层飞行执行解耦，由慢系统生成中间航点，快系统完成航点到航点的安全可执行轨迹规划。
+◆ 让慢系统根据当前导航状态难度动态调整VLM推理预算，避免每个决策步骤都进行全量推理。
+◆ 引入场景复杂度分数估计当前决策难度，并据此协调快慢系统的推理与执行。
+实验表明，相比每步全量推理的慢系统基线，该方法平均VLM推理时间降低49.4%，飞行时间降低65.2%。
+与代表性SOTA方法相比，该方法在导航成功率不下降的前提下达到2.57倍飞行速度。</td></tr>
+<tr><td>2026-12-10</td><td>ReasonGrasp: Grounded Vision-Language Reasoning for Constraint-Aware and Multi-Stage Task-Oriented Grasping<br><a href='http://arxiv.org/pdf/2612.16436'>论文</a></td><td>本文提出ReasonGrasp混合推理框架，将高层语义逻辑与低层几何精度结合，用于任务导向机器人抓取并缓解空间与机械幻觉。架构按四阶段运行：VLM评估场景可行性与预抓取规划，开放词汇分割生成几何抓取候选，候选叠加回场景图供VLM按任务、安全约束和物理可供性选择，CNN预测剩余候选的物理稳定性。
+◆ 将显式生成的几何抓取候选叠加到场景图像中，使VLM推理扎根于物理实例化选项，从而降低空间幻觉。
+◆ 把空间回归交给专用几何视觉引擎，让VLM专注语义任务与约束推理，实现语义—几何解耦。
+◆ 支持约束感知推理和多阶段预抓取操作，并在候选选择后引入CNN稳定性预测，提升任务感知抓取与物理执行可靠性。
+在自定义6自由度Delta平台88个离线实例和124次物理试验中，标准任务感知抓取感知成功率90%、执行成功率82%，复杂约束感知与预抓取场景感知成功率分别为87.5%和91.67%，执行成功率分别为83.33%和75.00%。</td></tr>
+<tr><td>2026-12-10</td><td>Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent<br><a href='http://arxiv.org/pdf/2612.16356'>论文</a></td><td>Unified-RUA提出统一预训练视觉语言模型，将多模态推理、工具调用与连续轨迹生成整合到同一输出接口，无需独立动作头、外部三维感知或逆运动学流程。
+◆利用冻结语言头的专用子词表，在一次前向中解码连续轨迹块，并在生成文本或工具调用时屏蔽动作token，避免动作泄漏。
+◆在统一生成流中以首token贪心解码决定立即行动或先深思，需深思时复用缓存前缀完成推理和工具调用后再生成下一段轨迹。
+◆仅经单阶段离线监督微调，4B模型即在操作成功率和延迟上优于工具增强及文本动作RUA。
+◆支持未见场景零样本交互式抓放，并在4933项评测中保持视觉问答与工具使用能力。
+实验表明该统一接口兼顾快速视觉反馈更新、连续动作生成与多模态推理。</td></tr>
+<tr><td>2026-12-10</td><td>LabFixer: A Policy-Agnostic Execution Framework for Reliable Embodied Manipulation in Biomedical Laboratories<br><a href='http://arxiv.org/pdf/2612.16223'>论文</a></td><td>LabFixer提出一种无需训练、与策略无关的具身操作执行框架，作为独立物理执行层提升生物医学实验室中现有操作策略的可靠性。
+◆ 利用视觉语言模型识别操作目标并构建可验证的RGB-D定位器，再通过标定空间偏移将视觉地标映射为真实操作点。
+◆ 在执行中由Monitor在任务关键动作边界检测偏差，必要时由有界Corrector临时接管并校正末端执行器。
+◆ 通过Completer验证校正后的物理状态后再交还原始策略，实现无需微调基础策略或训练额外恢复策略的通用执行机制。
+在Pipette和LabUtopia两个平台的17项任务上，该方法使五种操作策略平均成功率分别提升29.43和15.11个百分点，RGB-D定位器与校正器中位计算时间仅4.74 ms和2.34 ms。</td></tr>
+<tr><td>2026-12-10</td><td>Spatially-Grounded Lifelong Memory for Safe Task Planning of Embodied Agents<br><a href='http://arxiv.org/pdf/2612.16165'>论文</a></td><td>本文提出一种空间锚定的终身记忆，用于具身智能体在开放世界中面对连续任务时实现安全的任务规划。其核心贡献是让智能体持久保留曾遇到的安全关键知识，而非仅依据当前观测做瞬时安全判断，其创新点包括：
+◆ 构建分层图记忆，将粗粒度拓扑地标与空间锚定于地标的细粒度对象解耦，实现安全知识的结构化持久存储。
+◆ 设计基于分层结构的迭代检索与推理机制，逐步扩展搜索邻域并提取子图，在记忆随经验增长时仍能高效、精准地预测风险。
+◆ 将检测到的风险信号及理由回传给VLM规划器，在动作执行前触发重规划，形成记忆—风险预测—重规划的安全闭环。
+在仿真环境和真实机器人平台多种危险场景上的实验表明，该方法相比现有方法取得更高的终身成功率和安全成功率，并降低安全违规率。</td></tr>
+<tr><td>2026-12-10</td><td>DebrisBench: Evaluating and Improving Robotic Grasping and Sorting of Construction and Demolition Waste<br><a href='http://arxiv.org/pdf/2612.16100'>论文</a></td><td>提出DebrisBench，用于评估桌面级建筑拆除垃圾堆的抓取、真实照片材料识别，以及将识别误差注入模拟的排序，填补现有传送带场景与垃圾堆评估的空白。  
+◆构建1400个保留模拟场景、真实照片识别和误差注入排序的综合基准，系统揭示零样本视觉语言模型与现成抓取规划器在垃圾堆上的显著性能下降。  
+◆提出融合失败尝试记忆、模拟训练抓取成功预测网络及顶向下深度规划器的改进方法，显著提高清除率与抓取成功率。  
+◆让规划器从抓取历史中在线推断夹爪垫摩擦和手眼标定误差，增强在粉尘、错标定、不平地面和非凸碎片下的鲁棒性。  
+◆在复合干扰下将接受抓取的抓取成功率从65%提升到92%，并在真实Franka Research 3机械臂上清除84块中的83块。  
+◆形成从基准评测、误差注入到真实机械臂验证的闭环，为建筑拆除垃圾自动抓取与分拣提供可复现的评估和改进框架。</td></tr>
+<tr><td>2026-12-10</td><td>BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy<br><a href='http://arxiv.org/pdf/2612.16041'>论文</a></td><td>BodyHarness提出一种面向人形机器人全身自主的两层统一框架，将预训练视觉语言模型VLM与高效训练的运动专家结合，降低新本体部署成本。  
+◆ 利用VLM识别任务相关物体、分解任务为子目标，并以场景 grounding 参数调用对应运动专家。  
+◆ 运动专家共享预训练生成控制器骨干，仅通过轻量任务适配器学习技能，并借助可微分世界模型中的rollout高效训练。  
+◆ 对需精确执行的子任务，用同一世界模型预演专家动作，使VLM在机器人执行前修正运动token。  
+◆ 仅需100 A800 GPU小时训练运动专家，在仿真和真实任务中分别达到96.7%和85%成功率。  
+该工作为新人形本体的全身自主提供了一条实用且可扩展的路径。</td></tr>
+<tr><td>2026-12-10</td><td>Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models<br><a href='http://arxiv.org/pdf/2612.15996'>论文</a></td><td>本文提出Edge-Expert VLA，一种在保留宿主VLA原有视觉语言通路的同时，为额外相机引入轻量视觉专家的高效可扩展多视角框架。
+◆将附加相机交给轻量视觉专家处理，每个专家仅提取一个紧凑token并直接条件动作生成，从而绕过大型VLM，降低视觉编码与动作侧计算成本。
+◆这些解耦专家可与宿主VLA的视觉语言处理并行运行，也可部署在对应相机附近，以进一步降低中心计算负载。
+◆在GR00T N1.7和π0.5上跨三个操作基准验证，EE-VLA达到与传统全多视角处理相当或更优的性能。
+◆五相机EE-VLA在RoboCasa-GR1-Tabletop-Tasks上以GR00T N1.7取得66.3%成功率，优于传统66.1%和单相机51.2%；用π0.5取得59.2%对45.2%。
+从一增至五相机时推理FLOPs仅增25.0%而传统增214.5%，并降低训练成本与推理延迟，同时揭示互补视角对鲁棒性和策略学习效率的作用。</td></tr>
+<tr><td>2026-12-09</td><td>Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation<br><a href='http://arxiv.org/pdf/2612.15907'>论文</a></td><td>本文提出Prompt2Fly，一个将自然语言指令和机器人第一视角观测转化为可执行空中吊挂负载运输任务的分层框架。系统由大语言模型生成基于已验证运输行为的反应式行为树，并提取任务上下文来约束视觉语言模型的导航技能。
+◆ 将预训练模型的语义推理与泛化能力，同行为树及规划控制算法的可解释性和模块化结合，实现自然语言到长程任务的可执行分解。
+◆ 利用视觉语言模型与机载第一视角观测完成任务条件化导航和载荷识别，并为人对安全关键决策的监督提供显式机制。
+◆ 在缆绳吊挂负载运输中应对欠驱动和耦合动力学挑战，通过机载相机与磁吸拾取机构在多种环境和任务规格下完成真实世界验证。
+据我们所知，这是首个使用吊挂负载空中机器人展示基于视觉语言自主载荷运输的系统。</td></tr>
 <tr><td>2026-12-09</td><td>RobotArena$\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring<br><a href='http://arxiv.org/pdf/2612.15479'>论文</a></td><td>RobotArena∞ 360提出一个可扩展的仿真原生机器人策略评估框架，能够从单张真实操作环境图像构建完整的三维交互数字孪生。  
 ◆ 该框架结合生成式高斯重建、度量对齐和碰撞感知几何，支持包括腕部相机在内的任意视角，并向评估暴露特权物理状态。  
 ◆ 它引入智能体评分机制，由编码智能体把自然语言任务翻译为仿真器状态上的确定性程序，将任务分解为可解释物理里程碑并同时测量二值成功与连续进度，评估时无需模型推理。  
@@ -14170,12 +14255,12 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 提出Springfield-Event-VPR数据集，包含3.7km步行路线、三种相机朝向，总计11.1km，用于挑战多视角定位。
 ◆ 在三个事件定位数据集上取得平均82% Recall@1，领先次优事件方法20个召回点，并优于帧式VPR直接用于事件帧8至26个召回点；在新数据集上领先最强基线9个召回点。
 代码已开源。</td></tr>
-<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>针对传统几何SLAM易受感知别名和感知变化影响的问题，论文提出受人类记忆与感知启发的HuMem-VPR语义地点识别方法。  
-◆利用自下而上感知证据与自上而下上下文推理的双向关系，实现高层地点理解并增强语义地点识别鲁棒性。  
-◆将HuMem-VPR与ORB-SLAM3集成形成HuMemSLAM，把高效语义地点识别嵌入视觉SLAM流程。  
-◆在真实图像基准取得最高综合检索精度，在CARLA上具竞争力，且延迟约为所评估SOTA VPR方法的二到三分之一。  
-◆在评估数据集族和在线实验中显著提升相对ORB-SLAM3原生检索的集成Recall@1，并减少提交几何后端的候选。  
-总体而言，该方法兼顾检索精度与低延迟，提升了复杂感知条件下SLAM地点识别的鲁棒性和效率。</td></tr>
+<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>本文提出受人类记忆与感知启发的语义地点识别方法HuMem-VPR，并将其集成到ORB-SLAM3形成HuMemSLAM，以提升视觉SLAM在感知混叠和感知变化下的鲁棒性与效率。
+◆ 构建自底向上感知证据与自顶向下上下文推理的双向交互机制，实现高层地点理解与语义地点识别。
+◆ 设计轻量高效的HuMem-VPR，在保持高检索准确率的同时显著降低检索延迟。
+◆ 将HuMem-VPR与ORB-SLAM3集成，利用语义地点识别增强检索并减少提交给几何后端的候选数量。
+实验表明，HuMem-VPR在真实图像基准取得最高聚合检索准确率，在CARLA基准具竞争力，延迟约为对比先进方法的二至三分之一。
+在线与多数据集实验显示，HuMemSLAM较ORB-SLAM3原生检索显著提升集成Recall@1，同时降低几何后端负担。</td></tr>
 <tr><td>2026-09-05</td><td>From Multi-Fisheye Sensing to Panoramic Perception: A Parallax-Aware Onboard Platform for Ultra-Low-Altitude UAVs<br><a href='http://arxiv.org/pdf/2609.02319'>论文</a> | <a href='https://github.com/DUNDAI1998/parallax-aware-uav-panorama.git'>代码</a></td><td>该论文针对超低空无人机在复杂近场环境下的全景感知需求,提出了一套从多鱼眼采集到视差感知全景重建的端到端机载平台,集成定制碳纤维机身、四个同步鱼眼相机、NVIDIA Jetson Orin NX 计算单元以及 GNSS 接收器,可在板上将四路鱼眼流融合为统一的 1280×640 等距柱状全景(ERP)接口。其核心方法是一种视差感知的全景生成流水线,为每个重叠区按内容自适应地选择投影深度,并结合受控拼接缝与光度融合,在精度与部署两个层面提供差异化配置。在基于 18 组野外序列、超过五万组四视图样本的评测中,精度配置相较固定深度将远场 P90 特征错位降低 41.6%,部署配置在 20 Hz 节奏下以 13.29 W 平均功耗稳定运行于 19.99 fps,八扇区 ERP 采样下白天视觉位置识别 Recall@5 达 90.8%。
 
 主要创新点如下:
@@ -14198,12 +14283,12 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 构建EM框架，将建图过程解耦为连续的M步（流形自适应）与概念性的E步（最优锚点选择准则）。
 
 ◆ 在NCLT数据集的100米超稀疏锚点间隔及极端季节变化场景下均实现显著的定位性能提升。</td></tr>
-<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>论文提出一种拓扑度量式定位框架，迭代结合概率视觉地点识别与前馈神经三维几何模型的度量位姿估计，实现序列外观定位。  
-◆ 提出自动离线建图工具，建模场景不同区域中位姿与外观的拓扑度量交互，为在线定位提供紧凑地图。  
-◆ 设计在线粒子滤波，利用里程计和地点信念选择受控图像集进行前馈三维推理，将神经度量估计融入概率外观定位。  
-◆ 保持描述子提取器与前馈三维模型可互换，提升框架模块化与复用性。  
-◆ 利用序列信念缓解感知别名造成的严重定位失败，增强鲁棒性。  
-在三个公开基准上评估，结果表明该方法显著优于现有基于外观的定位方法。</td></tr>
+<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>本文提出一种结合视觉嵌入与前馈神经三维几何模型的拓扑度量自动驾驶定位框架，以兼顾VPR的紧凑鲁棒性与FF3D的度量精度。
+◆ 构建拓扑度量框架，在受控图像集中迭代融合概率VPR与FF3D度量位姿估计，实现序列化外观定位。
+◆ 提出自动离线建图工具，建模场景不同区域的拓扑位姿与外观交互关系，为在线定位提供先验地图。
+◆ 设计在线粒子滤波，利用里程计与地点置信度选择FF3D推理，将神经度量估计融入概率外观定位。
+◆ 在三个公开基准上验证显著优于现有外观方法，并证明序列置信度可缓解感知混叠导致的严重失败。
+该框架保持描述子提取器与FF3D模型可互换，模块化强，兼顾可扩展性、鲁棒性与度量精度。</td></tr>
 <tr><td>2026-07-27</td><td>SLAM: Structured and Localized Analytic Manifold Adaptation for Forgetting-Immune and Domain-Robust Lifelong VPR<br><a href='http://arxiv.org/pdf/2607.04764'>论文</a></td><td>针对长期VPR中ACIL虽具O(1)无遗忘适应却易受非线性域偏移影响的问题，论文提出ACIL-Domain以锁定自相关状态并构建规范不变特征流形。
 ◆ 提出解耦域对齐D-DA，将潜在特征分离为ACIL-D内的不变语义与可变风格向量，并进行方向投影。
 ◆ 揭示递归ACIL更新与EKF协方差传播的代数同构，建立控制论框架SLAM，实现结构化、局部化流形适应。
@@ -14283,4 +14368,4 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
 ---
-> 更新于: 2026.12.11
+> 更新于: 2026.12.12
