@@ -1,30 +1,51 @@
-# 历史论文归档 (2026.12.16)
+# 历史论文归档 (2026.12.17)
 
 > 所有历史论文完整归档，按分类展示
 
 <details>
 <summary>分类目录</summary>
 <ol>
-<li><a href='#slam'>SLAM (431篇)</a></li>
-<li><a href='#sfm'>SFM (194篇)</a></li>
-<li><a href='#image-matching'>Image Matching (90篇)</a></li>
+<li><a href='#slam'>SLAM (435篇)</a></li>
+<li><a href='#sfm'>SFM (195篇)</a></li>
+<li><a href='#image-matching'>Image Matching (91篇)</a></li>
 <li><a href='#obstacle-avoidance'>Obstacle Avoidance (192篇)</a></li>
 <li><a href='#navigation'>Navigation (210篇)</a></li>
 <li><a href='#motion-planning'>Motion Planning (313篇)</a></li>
-<li><a href='#sensor-calibration'>Sensor Calibration (156篇)</a></li>
+<li><a href='#sensor-calibration'>Sensor Calibration (158篇)</a></li>
 <li><a href='#vlm'>VLM (20篇)</a></li>
-<li><a href='#robot-vlm'>Robot VLM (667篇)</a></li>
-<li><a href='#robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (77篇)</a></li>
-<li><a href='#robot-vpr'>Robot VPR (29篇)</a></li>
+<li><a href='#robot-vlm'>Robot VLM (671篇)</a></li>
+<li><a href='#robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (78篇)</a></li>
+<li><a href='#robot-vpr'>Robot VPR (30篇)</a></li>
 </ol>
 </details>
 
-<h2 id='slam'>SLAM (431篇)</h2>
+<h2 id='slam'>SLAM (435篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-16</td><td>SpokeSLAM: GNSS-Denied SLAM using the Raw Polar Spokes of a Marine X-Band Radar<br><a href='http://arxiv.org/pdf/2612.26667'>论文</a></td><td>本文提出SpokeSLAM，一种面向GNSS拒止环境的船用X波段雷达SLAM系统，直接处理原始极坐标辐条而非固定距离设置的笛卡尔图像。
+◆直接基于原始极坐标辐条构建SLAM，并结合固定滞后因子图平滑与逐辐条运动补偿。
+◆采用原始极坐标图像密集扭曲、方位剖面包络互相关航向估计，以及在线估计船舶罗盘偏差。
+◆引入圆形位置识别与可撤销分组闭环管理，以应对海上重复结构和错误闭环。
+在REFRACT九次共241 km、17.6小时、400 m至27.5 km量程的航行中，雷达单独里程计在七次运行上漂移低于现有方法，加罗盘后九次均优于所有基线且唯一全程跟踪。
+系统还可在无先验位置下跨运行重定位，半数起点在6.6 km内完成首次重定位，且未出现错误位置的首次重定位。</td></tr>
+<tr><td>2026-12-16</td><td>ScaleUWB: Ultra-Wideband Localization via Incremental Anchor Self-Calibration<br><a href='http://arxiv.org/pdf/2612.26277'>论文</a></td><td>本文提出ScaleUWB，一种无需预先测量锚点坐标或辅助传感器、可自主扩展并在线校准锚点网络的可扩展UWB定位框架。  
+◆ 设计高效时分信号调度，在有限低功耗通信预算内完成锚点发现与标签定位。  
+◆ 提出自扩展锚点自校准机制，基于设备间距离测量增量扩展网络，并用交叉验证门控与Huber鲁棒滤波抑制误差传播。  
+◆ 设计分阶段自校准方法，联合消除各锚点测距偏差与锚点网络残余坐标误差。  
+在真实森林场景中以背包LiDAR-SLAM轨迹为高精度参考验证，定位中位误差约15.4 cm、RMSE约19.3 cm，实现了大规模基础设施无关的UWB定位。</td></tr>
+<tr><td>2026-12-16</td><td>Coop3rSLAM: Infrastructure-less Cooperative SLAM with Feed-forward 3D Reconstruction Priors<br><a href='http://arxiv.org/pdf/2612.25705'>论文</a></td><td>Coop3rSLAM提出一种去中心化、无基础设施的单目协作SLAM框架，利用视觉基础模型的稠密3D重建先验提升多智能体地图一致性与定位精度。其核心是解耦局部轨迹优化与跨智能体对齐，将接收到的同伴关键帧直接重定位到本地地图，使多智能体合并与对齐转化为轻量直接对应问题。
+◆用视觉基础模型稠密3D重建先验替代稀疏视觉特征交换，支撑无基础设施协作SLAM。
+◆解耦局部优化与跨智能体对齐，通过同伴关键帧重定位把联合PGO式耦合对齐变成轻量直接对应，抑制误差累积与地图变形。
+◆结合选择性共享与压缩降低P2P特征载荷，使稠密先验方案保持通信可行。
+公开基准达到最低总体误差5.80 cm ATE RMSE，较去中心化基线降低32.3%-65.7%，并以2.7x-43.2x更低传输匹配或超过集中式系统；真实世界较商业方法降85.9%，四智能体原型仅增0.7 GB GPU内存、达8.6 FPS。</td></tr>
+<tr><td>2026-12-16</td><td>MITE: Mutual Information Tracking with Event Cameras<br><a href='http://arxiv.org/pdf/2612.25667'>论文</a></td><td>本文提出面向事件相机的低层跟踪算法MITE，利用短时间窗口内事件与目标图像块空间亮度梯度之间的互信息实现跟踪。
+◆提出基于事件与空间亮度梯度互信息的新型跟踪框架及损失函数，并给出信息论分析，证明其比流行先前方法的损失函数严格更具信息量。
+◆引入纯事件变体eMITE，完全消除对强度帧的依赖，扩展了事件相机的适用场景。
+◆在精度上取得新的最先进水平，远超所有非深度学习方法，甚至优于近期深度学习方法，同时匹配最快方法的运行速度。
+此外，论文通过大量消融实验系统分析了影响算法性能的关键因素。</td></tr>
 <tr><td>2026-12-15</td><td>Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video<br><a href='http://arxiv.org/pdf/2612.24835'>论文</a></td><td>Anneal是面向自我中心视频的统一标注器，通过参数高效适配单个冻结的Cosmos 3 MoT世界模型，一次前向联合预测动作语言、双手3D姿态和度量头相机轨迹。
 ◆用单一世界模型统一多任务标注，替代分离的检测器、SLAM、深度估计和VLM管线，减少遮挡丢失、尺度漂移与跨模态不同步。
 ◆利用双向时序上下文和预训练世界先验实现隐式补全，无需手部检测器即可应对遮挡。
@@ -2601,12 +2622,17 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='sfm'>SFM (194篇)</h2>
+<h2 id='sfm'>SFM (195篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-15</td><td>AutoCOLMAP: An Agentic Harness for Tuning SfM in 3D Gaussian Splatting<br><a href='http://arxiv.org/pdf/2612.25372'>论文</a></td><td>本文提出AutoCOLMAP，一个面向3DGS中SfM调参的智能体式自动调参框架，可为每次采集自动优化COLMAP参数而非依赖默认配置或已有位姿。该方法先通过图像统计与采集元数据诊断场景，再设定初始配置和搜索空间，并由LLM智能体以短3DGS训练和留出视图评估闭环搜索候选配置。
+◆ 提出按每次采集自动调优COLMAP的agentic harness，减少对默认参数或数据集/设备位姿的依赖。
+◆ 引入基于图像统计和元数据的采集诊断机制，用于初始化配置并约束搜索空间。
+◆ 设计LLM智能体驱动的配置搜索流程，以短3DGS训练和留出视图评分选择候选参数。
+◆ 在ARKitScenes、ScanNet++、MuSHRoom等移动采集及五种3DGS骨干上验证，注册超过91%帧并取得最佳渲染质量。</td></tr>
 <tr><td>2026-12-15</td><td>On-the-Fly S3D: Online Open-Vocabulary Semantic 3D Reconstruction from UAV Imagery<br><a href='http://arxiv.org/pdf/2612.24560'>论文</a></td><td>论文提出On-the-Fly S3D，一个面向无人机RGB影像的在线近实时开放词汇语义3D重建框架。
 ◆ 利用在线SfM约束将单目深度预测对齐到全局统一尺度，实现增量TSDF稠密重建。
 ◆ 将新图像经开放词汇分割得到的2D语义分数图投影到重建的3D几何上。
@@ -3749,12 +3775,17 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='image-matching'>Image Matching (90篇)</h2>
+<h2 id='image-matching'>Image Matching (91篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-16</td><td>Cross-Modal Prior-Guided Training with Visual Foundation Models for Unsupervised LiDAR Point Cloud Registration<br><a href='http://arxiv.org/pdf/2612.26093'>论文</a></td><td>本文提出PROMOTER，一个面向户外稀疏不规则LiDAR且视觉仅部分覆盖场景的无监督点云配准教师-学生框架，旨在将视觉基础模型的几何先验迁移到LiDAR配准。
+◆ 设计轻量自适应先验整合器，从模态与任务差距造成的混淆信号中解耦并整合VFM几何先验，构建增强教师模型。
+◆ 提出感知-几何标注器，生成高质量伪标签以支撑无监督学生训练。
+◆ 提出匹配性锚定训练策略，提升学生在噪声伪标签监督下的鲁棒性。
+在KITTI和nuScenes上取得SOTA，并展现跨配准模型与VFM的可扩展性，且推理阶段不增加额外参数。</td></tr>
 <tr><td>2026-12-11</td><td>Edge-based Pose Optimization for 3D Foundation Models Revisited<br><a href='http://arxiv.org/pdf/2612.18375'>论文</a> | <a href='https://github.com/mattiadurso/EPO'>代码</a></td><td>论文针对多视图3D基础模型相机位姿精度不足，提出无需关键点匹配或轨迹、仅靠边缘对齐的位姿优化框架，在离线/在线重建与视觉重定位中弥合与经典SfM的差距。
 ◆ 将图像边缘与子像素残差对齐，显式处理边缘歧义、离散化和条件数问题，避免关键点匹配与轨迹依赖。
 ◆ 在冻结3DFM上联合优化相机位姿与深度，无需微调基础模型。
@@ -3841,10 +3872,10 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆ 重识别先用微调MiewID描述子检索候选，并用学习到的相关性分数对照片加权，再以ALIKED与LightGlue局部匹配和RANSAC几何校验重排候选。
 ◆ 用逻辑模型估计个体是否已在图库，并通过最大后验规则在最佳匹配身份与新个体之间决策。
 观察级物种和性别平衡准确率分别达0.97和0.90；开放集重识别归一化准确率在图库含全部历史观察时为0.90，仅含一次观察时为0.83。</td></tr>
-<tr><td>2026-11-24</td><td>Learning Agent States for Latent Action Modeling<br><a href='http://arxiv.org/pdf/2611.32017'>论文</a> | <a href='https://github.com/Mid-Push/Agent-State-LAM'>代码</a></td><td>论文针对潜在动作模型因表示空间纠缠智能体物理状态与背景、持久外观而编码非动作信息的问题，提出Agent-State LAM。该方法联合学习紧凑智能体状态表示与建模其转移的潜在动作，并将稠密视觉特征聚合到共享空间供动作推断和前向预测使用。
-◆ 提出Agent-State LAM，将紧凑智能体状态与潜在动作转移建模联合学习，并让同一状态空间服务动作推断和预测。
-◆ 提出空间匹配时间判别SMTD，用冻结局部视觉特征进行空间灵活匹配，训练状态区分源帧与邻近帧。
-◆ SMTD按跨空间位置的最强局部特征匹配为每帧打分，而非比较全局帧表示，从而抑制背景和持久外观等共享线索。
+<tr><td>2026-11-24</td><td>Learning Agent States for Latent Action Modeling<br><a href='http://arxiv.org/pdf/2611.32017'>论文</a> | <a href='https://github.com/Mid-Push/Agent-State-LAM'>代码</a></td><td>现有潜在动作模型在动作推断与转移预测的表征空间纠缠智能体状态和背景等视觉上下文时，容易学到与动作无关的信息。为此，论文提出Agent-State LAM，联合学习紧凑智能体状态表示并建模其潜在动作转移。
+◆ 设计紧凑智能体状态，将稠密视觉特征聚合到统一共享空间，同时服务于动作推断和前向预测。
+◆ 提出空间匹配时间判别SMTD，利用冻结局部视觉特征对源帧与邻近帧进行空间灵活匹配和评分。
+◆ SMTD强调最强局部特征匹配，使背景和持续外观因位移仍可匹配而降低判别信息，促使状态表示聚焦智能体演化物理状态。
 在干扰控制任务和六个真实机器人视频数据集上，方法提升了动作恢复、下游控制和世界模型预测性能。</td></tr>
 <tr><td>2026-11-22</td><td>Separating Action Allocation from Image Matching in Visual Token Routing<br><a href='http://arxiv.org/pdf/2611.29477'>论文</a></td><td>论文核心贡献是提出将视觉token路由中的动作分配与图像匹配解耦，以区分平均分提升来自单图匹配更好还是高分辨率动作使用更频繁。  
 ◆ 提出固定任务内动作计数、并与同动作随机图像配对比较的评估框架，分离匹配收益与动作频率效应。  
@@ -9151,12 +9182,19 @@ CarMaker高保真仿真结果表明,在直道与弯道多种超车场景下,相�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='sensor-calibration'>Sensor Calibration (156篇)</h2>
+<h2 id='sensor-calibration'>Sensor Calibration (158篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-16</td><td>Learn Your Geometry: Camera Geometry-Aware Multi-View Transformers for View-Robust Robot Imitation Policies<br><a href='http://arxiv.org/pdf/2612.26913'>论文</a></td><td>本文提出Cam-GRIP，一种相机几何感知的多视图机器人模仿策略，用于提升相机配置变化下的视角泛化能力。
+◆提出相对投影相机编码机制，利用标定内参和外参编码相机视锥间的投影关系。
+◆将该编码融入多视图Transformer编码器，通过调制自注意力促进几何一致的跨视角特征聚合。
+◆设计受控评估协议，系统评估策略对相机内参与外参分布外偏移的鲁棒性。
+实验表明Cam-GRIP在标称和偏移相机配置下均持续优于现有基线。
+核心贡献在于验证相对投影相机条件化对视角可泛化机器人模仿策略的有效性。</td></tr>
+<tr><td>2026-12-16</td><td>Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators<br><a href='http://arxiv.org/pdf/2612.26425'>论文</a></td><td>本文指出动作条件世界模型的策略评估中“相关性不等于一致性”，仅凭排序或总体相关会掩盖个体判决错误。◆提出TwinTrial配对协议，在同一Franka DROID平台的419次真实试验初始帧上并行进行开环回放与闭环 rollout，并用与人工标签一致率达97.1%的判官评分。◆设计无需相机标定的Ego-100k，以自我中心人类视频预训练，并结合受控变体与Ctrl-World分离预训练、后训练长度和真实策略rollout的影响。研究发现世界模型可在策略排序上达到τ=1，却有46%判决错误并低估成功率43个百分点；闭环一致率仅48-52%，低于真实重复试验的71%，且错误多是真实成功被渲染为干净失败。人类视频预训练和更长后训练可减少假失败，真实策略rollout也能改善其来源场景的一致性。◆最后揭示单次rollout信任信号能识别退化视频和犹豫判决，却漏掉判官最自信的干净假失败，因此须按每个世界模型用真实结果验证。</td></tr>
 <tr><td>2026-12-14</td><td>Development of a Low-Cost 3D-Printed Four-Degree-of-Freedom Delta Robot as a Multidisciplinary Engineering Education Platform<br><a href='http://arxiv.org/pdf/2612.22352'>论文</a></td><td>本文提出并实验验证了一套低成本4自由度3D打印Delta机器人平台，重点面向多学科工程教育。◆构建了融合增材制造机械结构、带编码器步进电机、Raspberry Pi、可编程电机驱动和相机检测的低成本软硬件系统。◆集成并实验研究了正逆运动学、工作空间约束、前馈反馈控制、相机标定与视觉引导抓取—旋转—放置操作。◆提出脚手架式学习框架，使学生可参与机械设计、制造装配、运动建模、控制编程、计算机视觉和系统集成。◆以约800至1000加元制造成本展示了对商用机器人教学设备的可及替代潜力。实验结果验证了部分技术性能，课堂实施与学习成效评估被列为未来工作。</td></tr>
 <tr><td>2026-12-12</td><td>AlignTac: Learning Precise Contact Geometry and Pose from Sparse Labels<br><a href='http://arxiv.org/pdf/2612.20198'>论文</a></td><td>AlignTac提出用少量标定触觉图像监督未标定接触，学习精确接触几何与位姿。
 ◆将每个标定触觉图与物体网格的多组扰动位姿配对，训练对齐器恢复已知接触状态，从而免去额外运动学标定。
@@ -10272,12 +10310,23 @@ CarMaker高保真仿真结果表明,在直道与弯道多种超车场景下,相�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='robot-vlm'>Robot VLM (667篇)</h2>
+<h2 id='robot-vlm'>Robot VLM (671篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-16</td><td>Act to See: Evolving Articulated Memory for Vision-Language Manipulation<br><a href='http://arxiv.org/pdf/2612.27082'>论文</a> | <a href='https://lauyihong.github.io/act2see/'>代码</a></td><td>论文提出Act2See，一个由视觉语言模型引导、面向单臂机器人关节物体操作的结构化记忆框架，将显式URDF几何与关节参数、任务进度和交互结果统一保存。规划器结合该记忆与当前观察决定探测、操作或停止，每次交互后用RGB-D和工具中心点轨迹更新关节估计，融合对齐深度更新部件几何并写回URDF，以指导后续线性或圆形操作。在关节重建和真实机器人实验中，Full Act2See在抽屉5/5、门4/5成功，消融与先验记忆案例显示保留结构会改变后续行为。
+◆提出显式URDF与任务进度、交互结果分离记录的结构化记忆，使运动学知识可随交互持续保留和更新。
+◆设计记忆驱动的闭环规划，让机器人自主决定探测取证、执行操作或终止当前目标。
+◆利用RGB-D和工具中心点轨迹联合更新关节与部件几何，并将更新后的URDF用于后续线性或圆形操作。</td></tr>
+<tr><td>2026-12-16</td><td>MemFrontier: Unifying Memory and Exploration for Long-Term Robot Navigation<br><a href='http://arxiv.org/pdf/2612.26544'>论文</a></td><td>MemFrontier提出面向半静态环境的长期物体目标导航框架，用单一可查询视觉记忆统一“探索搜索”与“历史回忆”两种行为。◆将带位姿RGB-D关键帧与表示未探索信息丰富方向的视觉前沿存入共享嵌入空间，避免分离使用稠密3D地图和持久场景图。◆设计统一的检索-验证流水线，用视觉语言模型同时评估关键帧和视觉前沿，匹配关键帧可定位为3D目标直接导航，检索失败则激活目标一致的历史前沿继续探索。◆机器人到达后验证目标存在并在检测变化时更新记忆，从而支持半静态场景中的鲁棒运行。◆无需稠密重建或任务特定微调，实现零样本最先进性能，并兼顾高效目标发现与可靠重访。</td></tr>
+<tr><td>2026-12-16</td><td>XR-Harness: Unified Embodiment Primitives for Physical Foundation Models<br><a href='http://arxiv.org/pdf/2612.26417'>论文</a></td><td>XR-Harness提出面向物理世界交互与智能体经验生成的统一框架，核心是让物理智能从观测到动作的映射转向持续目标导向的推理、行动、验证与修正闭环。◆提出机器人智能体协议RAP，将具身配置变为运行时发现的上下文而非硬编码假设，并向推理型VLM与兼容视运动策略暴露统一具身原语和物理契约。◆构建异步执行运行时，协调多速率推理、连续控制、具身验证与可逆人类干预，并将实时交互记录为可追溯来源的结构化经验。◆以统一上层harness和RAP兼容工具跨异构仿真器与真实多臂硬件无代码迁移，显著降低发现成本、token成本和常规启动延迟。◆在RoboDojo上取得四维平均分75.5（GPT-6-Astra，成功率69.3%）和45.9（DeepSeek-V4.1-Flash-1214，成功率37.7%），验证其即插即用赋能现有基础模型并为下一代物理基础模型奠定可学习基础。</td></tr>
+<tr><td>2026-12-16</td><td>Fast Monitor, Slow Agent: Learning Phase-Aware Monitors for Robot Code Policies via Dynamically Stratified GRPO<br><a href='http://arxiv.org/pdf/2612.26338'>论文</a></td><td>本文提出Fast Monitor, Slow Agent（FMSA），通过学习何时中断机器人代码策略来平衡执行速度与可靠性。  
+◆ 提出相位感知监控器，按阶段规则检测执行偏离并请求暂停，由CaP智能体决定恢复、改码或终止。  
+◆ 设计动态分层GRPO训练与周期重评估，优先选取引发决策或格式错误的视频窗口。  
+◆ 在607个视频窗口上微调Qwen3.5-9B，将干预召回率从19.82%提至96.40%，误报率从3.77%降至0.26%。  
+在35个未见物体与布局试验中达到98.31%召回率和2.80%误报率，并在ASPIRE闭环中由27B监控器发现放置错误、智能体改码后无重置完成任务。</td></tr>
 <tr><td>2026-12-15</td><td>PokeBot: Physics-Ready Digital Twins from a Phone and a Poke<br><a href='http://arxiv.org/pdf/2612.25144'>论文</a></td><td>PokeBot提出一种低成本、易获取的框架，利用人类戳击的力读数与单手机/平板LiDAR深度捕获，将真实物体转化为富含交互物理属性的仿真资产，服务于real2sim2real操作。
 ◆仅用20美元力探针和手机LiDAR，无需动作捕捉、多轴力/力矩传感器或机器人，即可完成单力传感器系统辨识。
 ◆利用基础视觉模型从手机彩色视频与深度恢复物体几何和运动，并借助人类交互直觉选择信息量大的推击。
@@ -13986,12 +14035,17 @@ G0.5在7个独立测试场景中均达到SOTA,包括真实机器人微调(76.7% 
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (77篇)</h2>
+<h2 id='robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (78篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-16</td><td>CoFields: Learning Continuous Co-Membership Fields for 3D Instance Segmentation<br><a href='http://arxiv.org/pdf/2612.26390'>论文</a></td><td>CoFields提出一种新的连续共成员场表示，将3D实例分割重构为学习连续场。其核心是在连续边空间建模对象关系，直接预测任意两个3D位置是否属于同一物体。
+◆采用高斯基函数从多视图掩码学习该场，每个基联合建模两个空间邻域之间的关系。
+◆高斯端点中心独立于场景重建所用高斯进行学习，使基能适应实例结构并连接空间分离的对象部件。
+在ScanNet++和Replica上的实验表明，CoFields在类别无关3D实例分割上优于先前方法。
+◆将恢复的实例与语言特征结合，可提升两个数据集上的开放词汇语义分割。</td></tr>
 <tr><td>2026-12-15</td><td>Navigating Experts, Merging Online: LoRA Retrieval and Fusion for Continual Adaptation in Semantic Segmentation<br><a href='http://arxiv.org/pdf/2612.24711'>论文</a></td><td>针对开放词汇语义分割在机器人室内跨域移动时精度下降，现有持续测试时适应需昂贵在线微调且易过拟合，而模型合并又忽略数据流时序相关性。本文提出免训练的持续测试时适应框架NEMO。
 ◆ 构建域特定LoRA专家库，并通过多描述符索引在每帧检索最相关适配器。
 ◆ 设计持续合并策略，随时间动态融合检索到的适配器而非逐帧独立选择专家。
@@ -14458,12 +14512,15 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='robot-vpr'>Robot VPR (29篇)</h2>
+<h2 id='robot-vpr'>Robot VPR (30篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-16</td><td>Conformal Prediction for Reliable Visual Place Recognition<br><a href='http://arxiv.org/pdf/2612.26890'>论文</a></td><td>本文提出基于保形预测的视觉位置识别不确定性量化方法，为定位预测构建可变大小的预测集。该方法在用户定义置信度下保证真实匹配包含于预测集中，从而显式刻画模型不确定性。作者在五种VPR技术和五个基准数据集上评估覆盖准确性与检索集合特征。实验表明不确定性感知预测优于阈值方法和传统最近邻top-k过度自信检索。
+◆将保形预测框架引入VPR不确定性量化，并提供带置信保证的可变预测集。
+◆通过多技术多数据集验证该方法，并展示其相对阈值与最近邻检索方法的优势。</td></tr>
 <tr><td>2026-12-06</td><td>Precision-Weighted Visual-Language Reranking for Visual Place Recognition: A Controlled Evaluation<br><a href='http://arxiv.org/pdf/2612.09360'>论文</a></td><td>论文系统评估了Precision-Weighted Fusion（PWF）——一种基于源校准的视觉语言重排序方法，用于视觉地点识别。
 ◆ 方法创新：利用视觉候选集内的视觉统计不确定性SU与类比语言不确定性LU，为每个查询动态生成视觉-语言权重，且不训练独立融合网络。
 ◆ 评估创新：参数仅在MSLS-val上校准并冻结，随后在MSLS保留集、AmsterTime和Nordland-aligned上，用EigenPlaces与CosPlace骨干进行受控跨数据集验证。
@@ -14550,7 +14607,11 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 提出Springfield-Event-VPR数据集，包含3.7km步行路线、三种相机朝向，总计11.1km，用于挑战多视角定位。
 ◆ 在三个事件定位数据集上取得平均82% Recall@1，领先次优事件方法20个召回点，并优于帧式VPR直接用于事件帧8至26个召回点；在新数据集上领先最强基线9个召回点。
 代码已开源。</td></tr>
-<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>论文针对视觉SLAM中感知歧义与感知变化导致的定位脆弱性，提出受人类记忆与感知启发的语义地点识别框架HuMem-VPR。◆创新一：利用自下而上感知证据与自上而下上下文推理的双向关系，实现高层地点理解。◆创新二：将HuMem-VPR与ORB-SLAM3集成，构建HuMemSLAM以增强在线地点识别与回环检索。◆创新三：在真实图像基准取得最高聚合检索准确率，在CARLA保持竞争力，并将延迟降低至评估的先进VPR方法的约二至三分之一。实验表明，HuMemSLAM在多个数据集族和在线实验中显著提升集成Recall@1，同时减少提交给几何后端的候选提案。该工作兼顾检索精度、实时性与SLAM鲁棒性，为语义VPR与几何SLAM融合提供了有效方案。</td></tr>
+<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>本文提出受人类记忆与感知启发的语义地点识别方法HuMem-VPR，并构建集成ORB-SLAM3的HuMemSLAM，以兼顾高检索精度与低时延。
+◆ 利用自下而上感知证据与自上而下上下文推理的双向关系，实现高层级地点理解。
+◆ 在真实图像基准上取得最高综合检索精度，在CARLA上保持竞争力，并将时延较所评估的SOTA VPR方法降低约2至3倍。
+◆ 将HuMem-VPR与ORB-SLAM3集成，在多个数据集族和在线实验中显著提升集成Recall@1。
+◆ 在提升原生检索表现的同时减少提交给几何后端的候选提议，提高SLAM鲁棒性和效率。</td></tr>
 <tr><td>2026-09-05</td><td>From Multi-Fisheye Sensing to Panoramic Perception: A Parallax-Aware Onboard Platform for Ultra-Low-Altitude UAVs<br><a href='http://arxiv.org/pdf/2609.02319'>论文</a> | <a href='https://github.com/DUNDAI1998/parallax-aware-uav-panorama.git'>代码</a></td><td>该论文针对超低空无人机在复杂近场环境下的全景感知需求,提出了一套从多鱼眼采集到视差感知全景重建的端到端机载平台,集成定制碳纤维机身、四个同步鱼眼相机、NVIDIA Jetson Orin NX 计算单元以及 GNSS 接收器,可在板上将四路鱼眼流融合为统一的 1280×640 等距柱状全景(ERP)接口。其核心方法是一种视差感知的全景生成流水线,为每个重叠区按内容自适应地选择投影深度,并结合受控拼接缝与光度融合,在精度与部署两个层面提供差异化配置。在基于 18 组野外序列、超过五万组四视图样本的评测中,精度配置相较固定深度将远场 P90 特征错位降低 41.6%,部署配置在 20 Hz 节奏下以 13.29 W 平均功耗稳定运行于 19.99 fps,八扇区 ERP 采样下白天视觉位置识别 Recall@5 达 90.8%。
 
 主要创新点如下:
@@ -14657,4 +14718,4 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
 ---
-> 更新于: 2026.12.16
+> 更新于: 2026.12.17
