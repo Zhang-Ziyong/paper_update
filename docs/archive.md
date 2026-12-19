@@ -1,4 +1,4 @@
-# 历史论文归档 (2026.12.18)
+# 历史论文归档 (2026.12.19)
 
 > 所有历史论文完整归档，按分类展示
 
@@ -102,17 +102,13 @@
 ◆通过SLAM在线构建截断符号距离场地图，为导航与操作补充房间级空间上下文。
 ◆用目标级与运动级原语配对减少M-LLM查询次数，同时保留高频低层控制能力。
 在无需逐任务训练或路由的情况下，MobileRUA在BEHAVIOR-1K的100项任务上取得0.5485 Q-score和42.00%成功率，超过RoboHarness V2，并在RobotAgentBench的37项任务上取得70.5五维平均分，超过Codex/Astra 6.2的62.3。</td></tr>
-<tr><td>2026-12-11</td><td>Phoenix: Cooperative CPU-GPU Scheduling with Automatic Deadline Discovery for Reliable Physical AI Pipelines<br><a href='http://arxiv.org/pdf/2612.19468'>论文</a></td><td>Phoenix是首个面向Physical AI截止期流水线的CPU-GPU协作调度器，解决deadline需人工设定以及CPU与GPU调度器各自为政、依赖固定优先级两大难题。
-◆ 离线自动发现deadline：在仿真中暂停流水线进程并注入最大可容忍暂停，利用“注入暂停对任务成功的代价不低于同等延迟的共运行负载”这一性质，每条流水线只需profiling一次。
-◆ 在线以每条流水线的松弛度替代固定优先级：deadline管理器据此在CPU上安排线程优先级、节流内存密集型best-effort线程并推迟best-effort GPU内核，实现CPU-GPU协同执行。
-在边缘服务器上运行VLA、SLAM与best-effort负载的评估中，SLAM迟到或丢帧由40-44%降至1.8-2.0%，任务成功率由86.7%升至95.5%，自动发现的deadline达到与人工设定相同的成功率。
-Phoenix无需修改OS内核、GPU驱动或机器人框架，可用于机器人、边缘服务器或云端。</td></tr>
-<tr><td>2026-12-11</td><td>Dash3R: Learning and Evaluating In-the-wild Dashcam Odometry<br><a href='http://arxiv.org/pdf/2612.18840'>论文</a></td><td>本文提出 Dash3R 与 Dash3R-Bench，把视觉里程计扩展到既无训练标签也无评测真值的野外行车记录仪视频。
-Dash3R 是前馈度量视觉里程计模型，联合姿态标注驾驶数据与2400万无标注行车记录仪片段训练，并在 DINOv3 特征上进行潜动作世界建模。
-◆ 通过潜动作世界建模与自监督塑造姿态表示，使模型无需姿态标签即可从无标注野外视频中学习。
-Dash3R-Bench 是公开基准，将1000个多样化车队场景的 RTK/INS 真值与1000段在线行车记录仪视频配对，并用无标签 Track Reprojection Error 作为代理指标。
-◆ 提出面向“超越仪器化采集”的自我运动评测基准，并发布视频片段、真值轨迹、预计算轨迹和评测代码。
-Dash3R 在车队驾驶数据的 Sim(3) 对齐轨迹误差上达到最先进，并在野外行车记录仪数据上取得最低 TRE。</td></tr>
+<tr><td>2026-12-11</td><td>Phoenix: Cooperative CPU-GPU Scheduling with Automatic Deadline Discovery for Reliable Physical AI Pipelines<br><a href='http://arxiv.org/pdf/2612.19468'>论文</a></td><td>Phoenix是首个面向物理AI截止期流水线的CPU-GPU协同调度器，可离线自动发现截止期并在线执行。◆通过暂停各流水线进程并寻找仍能保持任务成功的最大注入暂停，离线一次剖析即可自动获得截止期，避免人工设定。◆用每流水线松弛度替代固定优先级，在线由截止期管理器据此优先CPU线程、节流内存密集尽力线程并推迟尽力GPU内核，实现跨CPU-GPU协调。在边缘服务器VLA、SLAM和尽力负载评测中，它将SLAM迟到或丢帧从40-44%降至1.8-2.0%，任务成功率从86.7%提升至95.5%。自动发现的截止期达到与人工设定相同成功率，且无需修改OS内核、GPU驱动或机器人框架。</td></tr>
+<tr><td>2026-12-11</td><td>Dash3R: Learning and Evaluating In-the-wild Dashcam Odometry<br><a href='http://arxiv.org/pdf/2612.18840'>论文</a></td><td>论文提出Dash3R训练范式与Dash3R-Bench基准，将度量视觉里程计扩展到缺乏训练标签和评测真值的真实行车记录仪视频。
+◆构建前馈度量视觉里程计模型Dash3R，联合位姿标注驾驶数据与2400万段无标注行车记录仪片段训练。
+◆采用基于DINOv3特征的潜在动作世界建模，使自监督塑造位姿表征而无需位姿标签。
+◆发布Dash3R-Bench公共基准，将1000个多样车队场景的RTK/INS真值与1000段在线行车记录仪视频配对。
+◆提出无标签Track Reprojection Error（TRE）作为代理指标，并开放视频、真值轨迹、预计算轨迹和评测代码。
+实验表明Dash3R在车队驾驶数据的Sim(3)对齐轨迹误差上达到最优，并在真实行车记录仪数据上取得最低TRE。</td></tr>
 <tr><td>2026-12-11</td><td>Training-Free Open-Vocabulary Dense Mapping with Exchanged Semantic-Geometric Proposal-Verification<br><a href='http://arxiv.org/pdf/2612.17922'>论文</a> | <a href='https://ori-drs.github.io/SAGE-Map'>代码</a></td><td>本文提出训练免费的开放词汇密集语义建图系统SAGE-Map，将语义与几何解耦并实现可控交换。系统以SLAM提供度量位姿、多视图深度恢复几何，并将视觉语言特征融合为语义体素图。
 ◆提出训练免费的解耦式开放词汇建图框架，兼顾几何精度、语义泛化与长序列可扩展性。
 ◆提出提案-验证交换机制，用位姿与深度先验生成经语义相似性过滤的对应关系校正深度尺度，并以语义排序提议重访进行几何验证闭环。
@@ -3887,12 +3883,7 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆ 在RoTeB上与FV-CNN结果相当，并在CUReT、KTH-TIPS2-b和Outex_TC12数据集上取得最佳分类分数。
 ◆ C-BRIEF兼具快速、轻量特点，适合纹理分类应用。
 总体而言，论文为BRIEF用于纹理分类提供了参数分析依据和颜色扩展新方法。</td></tr>
-<tr><td>2026-11-26</td><td>HotSpotter to HardSpotter: Animal Re-Identification from Local Matches Above Chance<br><a href='http://arxiv.org/pdf/2611.36112'>论文</a></td><td>本文提出无需个体标签且可解释的局部特征重识别方法HardSpotter，旨在缩小无标签局部匹配与端到端监督模型之间的精度差距。
-◆ 基于通用HesAffNet特征与HardNet8描述子，避免依赖大量预标注个体数据。
-◆ 为每个物种构建描述子库并拟合可逆归一化流，将描述子映射到近似正态分布，从而便捷估计匹配的随机水平。
-◆ 利用DINOv3局部token校验匹配特征是否来自同一身体部位，以过滤偶然匹配。
-◆ 将图像对聚合分数定义为通过校验匹配的简单求和，保持结果可解释。
-在WildlifeDatasets的29个动物重识别数据集上，HardSpotter无个体标签的平均Top-1准确率超过所有测试的监督与无监督方法，仅比监督WildFusion低不到1%。</td></tr>
+<tr><td>2026-11-26</td><td>HotSpotter to HardSpotter: Animal Re-Identification from Local Matches Above Chance<br><a href='http://arxiv.org/pdf/2611.36112'>论文</a></td><td>本文提出HardSpotter，一种无需个体标签且内在可解释的动物重识别局部特征方法，旨在缩小无标签局部匹配与监督端到端模型之间的精度差距。其核心问题是区分图像间的真实匹配与偶然巧合。◆使用每物种描述子库拟合归一化流，将描述子可逆映射到近似正态分布，从而直接得到匹配的偶然水平。◆利用DINOv3局部token比较匹配特征，确保匹配来自同一身体部位。◆将图像对的聚合匹配分数定义为通过接受匹配的简单求和，保持可解释性。在包含29个数据集的WildlifeDatasets上，HardSpotter无需标签即取得显著更高的平均top-1准确率，超过所有测试的监督与无监督方法，仅以不到1%略低于监督方法WildFusion。</td></tr>
 <tr><td>2026-11-25</td><td>Automated open-set multi-view seahorse re-identification from underwater photograph sequences<br><a href='http://arxiv.org/pdf/2610.39857'>论文</a></td><td>论文提出面向水下照片序列的自动化开放集多视角海马重识别方法，并在35914张照片、474只野生海马的数据集上训练与评估。
 ◆ 构建大规模野生海马照片序列数据集，并统一处理物种分类、性别判定和开放集重识别任务。
 ◆ 将一次观察中的多张照片聚合起来，显著提升物种、性别和重识别性能。
@@ -3900,10 +3891,7 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆ 重识别先用微调MiewID描述子检索候选，并用学习到的相关性分数对照片加权，再以ALIKED与LightGlue局部匹配和RANSAC几何校验重排候选。
 ◆ 用逻辑模型估计个体是否已在图库，并通过最大后验规则在最佳匹配身份与新个体之间决策。
 观察级物种和性别平衡准确率分别达0.97和0.90；开放集重识别归一化准确率在图库含全部历史观察时为0.90，仅含一次观察时为0.83。</td></tr>
-<tr><td>2026-11-24</td><td>Learning Agent States for Latent Action Modeling<br><a href='http://arxiv.org/pdf/2611.32017'>论文</a> | <a href='https://github.com/Mid-Push/Agent-State-LAM'>代码</a></td><td>本文提出Agent-State LAM，核心是联合学习紧凑的智能体状态表示与建模状态转移的潜在动作，以缓解潜在动作模型受背景和持久外观等视觉上下文干扰的问题。现有方法在动作推断与转移预测空间纠缠智能体物理状态和视觉上下文时，潜在动作易编码与动作无关的信息。
-◆提出紧凑智能体状态表示，将稠密视觉特征聚合到共享空间，同时服务于动作推断和正向预测。
-◆提出空间匹配时序判别SMTD，利用冻结局部视觉特征进行空间灵活匹配并按最强局部匹配评分源帧，使背景和持久外观跨帧仍可匹配、降低其源帧判别信息，从而促使状态聚焦智能体演化物理状态。
-在干扰控制任务和六个真实机器人视频数据集上，方法提升了动作恢复、下游控制及世界模型预测。</td></tr>
+<tr><td>2026-11-24</td><td>Learning Agent States for Latent Action Modeling<br><a href='http://arxiv.org/pdf/2611.32017'>论文</a> | <a href='https://github.com/Mid-Push/Agent-State-LAM'>代码</a></td><td>本文提出Agent-State LAM，旨在从无标注视频中学习与智能体动作相关的潜在动作，并避免将背景和持续外观等无关视觉上下文编码进潜在表示。◆联合学习紧凑的智能体状态表示与潜在动作，并让该状态聚合密集视觉特征到共享空间，同时服务于动作推断和未来预测。◆提出空间匹配时序判别SMTD，以冻结局部视觉特征进行空间灵活匹配，并按最强局部匹配为帧打分，从而削弱背景和持续外观对源帧辨识的贡献。该机制促使状态表征聚焦智能体不断演化的物理状态，而非全局视觉差异。在干扰控制任务和六个真实机器人视频数据集上，方法在动作恢复、下游控制及世界模型预测方面均取得提升。</td></tr>
 <tr><td>2026-11-22</td><td>Separating Action Allocation from Image Matching in Visual Token Routing<br><a href='http://arxiv.org/pdf/2611.29477'>论文</a></td><td>论文核心贡献是提出将视觉token路由中的动作分配与图像匹配解耦，以区分平均分提升来自单图匹配更好还是高分辨率动作使用更频繁。  
 ◆ 提出固定任务内动作计数、并与同动作随机图像配对比较的评估框架，分离匹配收益与动作频率效应。  
 ◆ 在ChartQA和TextVQA及Qwen2.5-VL-3B/7B上验证：匹配有益，但动作频率相对任务表损失更大，7B分别为+1.71分和-3.95分。  
@@ -14706,17 +14694,16 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 提出TAO框架，将多假设跟踪的组合爆炸问题转化为批量化SE(2) Procrustes对齐，实现O(KN)严格实时的每帧执行复杂度。
 ◆ 揭示了5米微观尺度下几何一致性的固有盲区，明确界定10米宏观收敛盆地为幻觉检测的有效工作区间。
 ◆ 在零泄漏评估协议下，证明了多视图几何一致性可作为高效的失效安全滤波器，有效抑制过自信的误匹配。</td></tr>
-<tr><td>2026-09-18</td><td>Multi-viewpoint Geo-localization with Event Cameras<br><a href='http://arxiv.org/pdf/2609.21219'>论文</a> | <a href='https://github.com/AdamDHines/megaevent'>代码</a></td><td>论文提出面向视角变化的事件相机视觉位置识别系统MegaEvent，核心是学习视角鲁棒的地点识别特征。
-◆将五个大规模地理标注帧数据集经Image-to-Event转换为合成事件流，用于微调预训练事件视觉Transformer骨干。
-◆采用多损失函数训练，使系统在视角变化下学习鲁棒特征。
-◆构建Springfield-Event-VPR新数据集，含三种相机朝向的3.7km步行路线，总记录11.1km。
-◆在三个事件定位数据集上平均Recall@1达82%，领先最佳事件方法20个召回点，领先帧基VPR直接用于事件帧8至26个召回点。
-在新数据集上MegaEvent比最强基线高9个召回点，并开源代码。</td></tr>
-<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>本文针对视觉SLAM中的感知别名与感知变化问题，提出受人类记忆与感知启发的语义地点识别方法HuMem-VPR及集成系统HuMemSLAM。
-◆提出HuMem-VPR，利用自下而上感知证据与自上而下上下文推理的双向关系，实现高层地点理解。
-◆将HuMem-VPR与ORB-SLAM3集成构建HuMemSLAM，以语义地点识别增强原生检索并服务几何后端。
-◆在真实图像基准取得最高综合检索准确率，在CARLA基准保持竞争力，且延迟约为所评估SOTA VPR方法的二至三分之一。
-跨数据集族与在线实验表明，HuMemSLAM显著提升集成Recall@1，同时减少提交给几何后端的候选提案。</td></tr>
+<tr><td>2026-09-18</td><td>Multi-viewpoint Geo-localization with Event Cameras<br><a href='http://arxiv.org/pdf/2609.21219'>论文</a> | <a href='https://github.com/AdamDHines/megaevent'>代码</a></td><td>本文提出面向视角变化的事件相机视觉位置识别系统MegaEvent，通过合成事件流微调预训练事件视觉Transformer主干与多损失函数，学习视角鲁棒的位置识别特征。
+◆将五个大规模地理标记数据集经Image-to-Event转换为合成事件流，用于事件定位模型微调。
+◆设计多损失训练与视角鲁棒特征学习框架，在三个事件定位数据集上平均Recall@1达82%，领先次优事件方法20个召回点，并领先帧式VPR模型8至26个召回点。
+◆发布Springfield-Event-VPR新数据集，包含3.7公里步行路线、三种相机朝向，总录制11.1公里，面向挑战性视角变化定位。
+◆MegaEvent在该新数据集上比最强基线高9个召回点，并开源代码以促进可复现研究。</td></tr>
+<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>本文针对视觉SLAM中感知混淆与感知变化导致的鲁棒性不足，提出仿人记忆与感知的语义地点识别方法HuMem-VPR，并将其集成到ORB-SLAM3形成HuMemSLAM。
+◆ 受人类记忆与感知启发，利用自下而上感知证据与自上而下上下文推理的双向关系，实现高层地点理解。
+◆ 提出HuMem-VPR语义地点识别方法，在真实图像基准取得最高综合检索精度，在CARLA基准保持有竞争力精度，且延迟约为所评估SOTA VPR方法的二分之一至三分之一。
+◆ 将HuMem-VPR与ORB-SLAM3集成构建HuMemSLAM，提升在线实验的综合Recall@1，同时减少提交给几何后端的候选提案。
+该工作兼顾检索精度与低延迟，增强了SLAM在感知混淆和感知变化条件下的鲁棒性与实时部署潜力。</td></tr>
 <tr><td>2026-09-05</td><td>From Multi-Fisheye Sensing to Panoramic Perception: A Parallax-Aware Onboard Platform for Ultra-Low-Altitude UAVs<br><a href='http://arxiv.org/pdf/2609.02319'>论文</a> | <a href='https://github.com/DUNDAI1998/parallax-aware-uav-panorama.git'>代码</a></td><td>该论文针对超低空无人机在复杂近场环境下的全景感知需求,提出了一套从多鱼眼采集到视差感知全景重建的端到端机载平台,集成定制碳纤维机身、四个同步鱼眼相机、NVIDIA Jetson Orin NX 计算单元以及 GNSS 接收器,可在板上将四路鱼眼流融合为统一的 1280×640 等距柱状全景(ERP)接口。其核心方法是一种视差感知的全景生成流水线,为每个重叠区按内容自适应地选择投影深度,并结合受控拼接缝与光度融合,在精度与部署两个层面提供差异化配置。在基于 18 组野外序列、超过五万组四视图样本的评测中,精度配置相较固定深度将远场 P90 特征错位降低 41.6%,部署配置在 20 Hz 节奏下以 13.29 W 平均功耗稳定运行于 19.99 fps,八扇区 ERP 采样下白天视觉位置识别 Recall@5 达 90.8%。
 
 主要创新点如下:
@@ -14823,4 +14810,4 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
 ---
-> 更新于: 2026.12.18
+> 更新于: 2026.12.19
