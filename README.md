@@ -1,4 +1,4 @@
-# 计算机视觉领域最新论文 (2026.12.20)
+# 计算机视觉领域最新论文 (2026.12.21)
 
 > 每日自动更新计算机视觉领域的最新arXiv论文
 
@@ -24,6 +24,18 @@
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-18</td><td>MiND-SLAM: A Microcontroller-deployable Neural Dense SLAM<br><a href='http://arxiv.org/pdf/2612.30703'>论文</a></td><td>MiND-SLAM提出首个可完全部署在超低功耗微控制器上的神经稠密SLAM系统，突破现有方法依赖GPU和数GB内存的限制。
+◆ 基于Co-SLAM重构，引入高效关键帧选择与像素采样，显著压缩计算与存储开销。
+◆ 采用无反向传播的位姿细化，降低训练与推理对算力和内存的需求。
+◆ 引入量化感知学习，使神经地图表示适配MCU资源约束。
+在TUM RGB-D、Replica和Synthetic上，内存最高降低437倍、每帧Ops最高减少417倍，轨迹与地图误差仅小幅增加。
+部署于GWT GAP9 MCU后以1.9帧/秒运行、功耗仅56 mW，功耗包络比RTX4080 GPU峰值小约5700倍。</td></tr>
+<tr><td>2026-12-17</td><td>Conscious Frontier Analysis Model: Learning-Based Path Planning for PointGoal Navigation<br><a href='http://arxiv.org/pdf/2612.29779'>论文</a></td><td>本文针对无先验地图下PointGoal导航的环境不确定性问题，提出基于部分可观测马尔可夫决策过程的conscious frontier analysis模型，以合成地图训练并选择已知与未知区域之间的前沿点进行路径规划。
+◆ 将强化学习路径规划与基于信念的改进Bellman方程结合，评估到达目标失败成本并优先选择成本最低的前沿。
+◆ 训练改进ResNet18识别各前沿的成本与价值属性，实现更高效的前沿筛选与探索。
+◆ 模型支持3D Lidar、2D Lidar和RGB-D感知，并利用合成地图降低新环境采样偏差。
+在Matterport3D/Habitat上达到90.7%成功率，较传统前沿方法、Active Neural SLAM和learning augmented模型分别提升27.9%、14.3%和2.8%。
+部分路径归一化路径长度优于Habitat SOTA 3.6%，并在真实机器人上验证有效。</td></tr>
 <tr><td>2026-12-17</td><td>MoM: Metric World Mapping on Maps<br><a href='http://arxiv.org/pdf/2612.28885'>论文</a></td><td>MoM提出利用标准清晰度2D街道地图作为通用几何与度量先验来支撑3D重建的框架。
 ◆采用多视图Transformer从图像与2D地图瓦片联合预测重力对齐的度量3D几何和3-DoF地图定位体积。
 ◆构建伪真值训练管线，融合神经地图匹配与SfM位姿校正GPS噪声，以支持大规模训练。
@@ -90,17 +102,6 @@
 ◆ Fourier Pose Decoder将对应关系视为无序集合，通过注意力池化降低离群点影响，并把平移解耦为方向和幅值以直接回归度量运动。
 在TartanAir森林场景上，相比ForestVO平均绝对轨迹误差由11.86 m降至7.32 m，匹配精度更高，帧率提升1.38倍且内存减少36%。
 论文还发布真实无人机森林飞行数据集，实验显示MonoS6VO在所有指标上持续优于现有方法，轨迹误差低于商业VO方案。</td></tr>
-<tr><td>2026-12-12</td><td>AnyGSLoc: Primitive-Decoupled Visual Localization from Prebuilt Gaussian Scenes<br><a href='http://arxiv.org/pdf/2612.19983'>论文</a></td><td>AnyGSLoc提出从预构建高斯场景直接生成独立 landmark 地图，用于无需原始建图图像的单阶段视觉定位，避免查询时在线渲染及高斯中心/深度导出的位置偏差。  
-◆ 采用原语解耦重建：在渲染视图间对已验证特征轨迹进行三角化，不继承原语耦合的三维位置。  
-◆ 利用渲染RGB结构、不透明度和深度先过滤不可靠检测后再匹配，并以视角均衡融合降低视点采样偏差。  
-◆ 设计定位导向选择策略，联合考虑单个 landmark 可靠性与视角覆盖、6-DoF位姿信息的边际增益。  
-◆ 地图仅存储三维坐标和描述子，从而支持全局2D-3D匹配与PnP-RANSAC，定位时无需在线渲染。  
-◆ 在24个公开和5个新户外场景上取得SOTA精度与更低存储、延迟，Cambridge上达8.54 cm中位/19.74 cm平均误差、25.4 MB地图和74.2 ms，并验证跨高斯表示、特征提取器、跨设备定位及VO漂移抑制。</td></tr>
-<tr><td>2026-12-12</td><td>MobileRUA: An Agent Framework for Household Mobile Manipulation<br><a href='http://arxiv.org/pdf/2612.14377'>论文</a></td><td>MobileRUA提出面向家庭移动操作的通用机器人使用智能体框架，用空间提示、离线语言先验和两层原语把跨房间搜索与双臂操作统一到一个M-LLM驱动循环中。该方法针对自视角可达性受限、M-LLM推理慢和局部视图缺少房间上下文三个障碍给出系统化设计。
-◆将单臂可达性掩码投影到头视图，辅助机器人选择站姿和操作手臂。
-◆通过SLAM在线构建截断符号距离场地图，为导航与操作补充房间级空间上下文。
-◆用目标级与运动级原语配对减少M-LLM查询次数，同时保留高频低层控制能力。
-在无需逐任务训练或路由的情况下，MobileRUA在BEHAVIOR-1K的100项任务上取得0.5485 Q-score和42.00%成功率，超过RoboHarness V2，并在RobotAgentBench的37项任务上取得70.5五维平均分，超过Codex/Astra 6.2的62.3。</td></tr>
 </tbody>
 </table>
 </div>
@@ -113,6 +114,12 @@
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-18</td><td>WebSfM: photogrammetry in a browser tab<br><a href='http://arxiv.org/pdf/2612.31255'>论文</a></td><td>WebSfM提出一套完全在浏览器标签页内运行的开源摄影测量流水线，无需安装软件或上传图像，即可从照片生成地理配准密集点云、DEM、正射影像和纹理网格。
+◆以Rust编写核心内核并编译为WebAssembly，结合并行Web Worker和WebGPU实现浏览器内高性能计算。
+◆在ETH3D等基准上与COLMAP、Metashape、OpenDroneMap及激光雷达、RTK、检查点等真值对比，验证相机精度、重复性和密集点云质量。
+◆在低纹理室内场景密集点云领先Metashape，在多数开放室外场景略逊，但整体精度与稳定性具竞争力。
+◆开箱即用整条无人机流程快于Metashape和OpenDroneMap，虽网格更小、正射影像更粗，却能在单一浏览器标签中处理1940张照片。
+◆系统阐述浏览器资源限制下的流水线实现，并以WebSfM 1.0.0开源发布。</td></tr>
 <tr><td>2026-12-17</td><td>Training Thermodynamic Language Models for Code by Semantic Mutational Learning<br><a href='http://arxiv.org/pdf/2612.29391'>论文</a></td><td>论文提出codeTLM，以冻结Qwen2.5-Coder-7B耦合40.2M可训练参数，用语义突变学习建模程序两体语义特异性，弥补单序列似然难辨规范满足与流畅幻觉。
 ◆ 提出热力学语言模型视角：softmax注意力对应Boltzmann分布、负对数概率对应自由能，从一体语法合理性转向两体语义特异性。
 ◆ 构建语义突变学习范式，用11,065个Python问题、1.24M候选程序、78.2M单token突变和12.9M组合变体在簇不交划分下训练，验证器误判率&lt;1%。
@@ -189,12 +196,6 @@
 ◆系统比较HuBERT、WavLM、Whisper和AuT，发现WavLM在不同条件方法下稳定优于其他骨干（包括Whisper），并揭示冻结表示效果差、必须适配。  
 ◆提出基于转写的说话人错误率SER，与WER互补评估目标说话人选择。  
 实验显示FAME-WavLM在LibriMix和LibriSpeechMix上取得4.64% WER和0.45% SER，六个测试条件WER最低，并在AMI-SDM和NOTSOFAR-1真实会议场景中表现有竞争力。</td></tr>
-<tr><td>2026-12-10</td><td>Unlocking 3D in Video DiTs: Camera Adapters with SfM Supervision<br><a href='http://arxiv.org/pdf/2612.16999'>论文</a></td><td>本文证明大规模视频扩散Transformer蕴含的3D空间先验可被显式用于新视角合成，并以极轻量方式解锁其相机几何能力。
-◆提出并行相机注意力适配器，通过相机感知位置编码把相对相机几何直接注入注意力计算。
-◆提出稀疏对应损失，利用已知相机极线几何验证的稀疏SIFT对应，以InfoNCE目标直接监督适配器的查询—键投影。
-该方法仅在冻结的1.3B参数视频DiT上增加2.7%可训练参数，即可单次端到端从一张或多张输入图像生成最多20个任意角度且几何一致的新视角。
-在SeVA基准的三项划分中两项超越此前所有方法，最高达28.1 dB PSNR，且比专用新视角合成模型更参数高效。
-生成视图的几何一致性还足以支持下游3D高斯泼溅，从单张照片重建3D场景表示。</td></tr>
 </tbody>
 </table>
 </div>
@@ -207,6 +208,11 @@
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-18</td><td>SAGE: A Few-Shot Adaptive Model for Semantic-Geometric Scene Understanding<br><a href='http://arxiv.org/pdf/2612.30745'>论文</a></td><td>论文提出少样本多任务场景理解新设定，并推出SAGE模型，仅需少量标注图像即可适配新部署环境。  
+◆ 首创该少样本多任务设定，单模型可从少量图像联合适配语义分割、深度与表面法线预测。  
+◆ 采用共享查询架构与任务专用解码头，分割头基于CLIP目标类文本嵌入进行分类。  
+◆ 先在Hypersim大规模合成数据上预训练以获取通用语义几何表示，再用LoRA高效适配且仅更新少量权重。  
+◆ 在NYU Depth v2、Cityscapes、DIODE、KITTI和VKITTI2上，仅用24张标注图像即匹配或超越使用更多数据的现有最优方法。</td></tr>
 <tr><td>2026-12-16</td><td>Cross-Modal Prior-Guided Training with Visual Foundation Models for Unsupervised LiDAR Point Cloud Registration<br><a href='http://arxiv.org/pdf/2612.26093'>论文</a></td><td>本文提出PROMOTER，一个面向户外稀疏不规则LiDAR且视觉仅部分覆盖场景的无监督点云配准教师-学生框架，旨在将视觉基础模型的几何先验迁移到LiDAR配准。
 ◆ 设计轻量自适应先验整合器，从模态与任务差距造成的混淆信号中解耦并整合VFM几何先验，构建增强教师模型。
 ◆ 提出感知-几何标注器，生成高质量伪标签以支撑无监督学生训练。
@@ -279,12 +285,6 @@
 ◆它利用办公室重复隔间的结构冗余，将重复实例配准到共享规范帧，并通过互补观测恢复单视角中被遮挡的几何，避免生成式幻觉。
 ◆它面向仿真就绪资产，输出每个隔间独立、水密且具有度量尺度的实体模型。
 在真实办公室扫描中，该方法成功恢复每个隔间，优于前馈重建和生成式基线。</td></tr>
-<tr><td>2026-11-26</td><td>BRIEF Parameter Analysis and the Colour Extension for Texture Classification<br><a href='http://arxiv.org/pdf/2611.36688'>论文</a></td><td>本文系统分析并将BRIEF适配于纹理分类，指出BRIEF可视为局部二值模式（LBP）的泛化形式，并据此研究其在纹理分类中的行为。
-◆ 发现固定图像块尺寸下，当强度测试过载时BRIEF能取得更好的分类结果。
-◆ 提出颜色扩展描述子C-BRIEF，可同时捕获纹理与颜色信息，且直方图长度短于其他描述子。
-◆ 在RoTeB上与FV-CNN结果相当，并在CUReT、KTH-TIPS2-b和Outex_TC12数据集上取得最佳分类分数。
-◆ C-BRIEF兼具快速、轻量特点，适合纹理分类应用。
-总体而言，论文为BRIEF用于纹理分类提供了参数分析依据和颜色扩展新方法。</td></tr>
 </tbody>
 </table>
 </div>
@@ -297,12 +297,18 @@
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
-<tr><td>2026-12-17</td><td>The Bend Is in the Data: LiDAR Beam Elevation Errors in Six Public Datasets, Estimated from Gravity<br><a href='http://arxiv.org/pdf/2612.28101'>论文</a></td><td>本文在统一协议下运行五种开源方法，发现多数公开LiDAR数据集的轨迹均逆重力弯曲，倾角随距离线性增长，且符号随LiDAR单元而非方法变化。
+<tr><td>2026-12-18</td><td>The Bend Is in the Data: Apparent Beam Elevation Offsets in Six Public LiDAR Datasets, Estimated from Gravity<br><a href='http://arxiv.org/pdf/2612.28101'>论文</a></td><td>本文在统一协议下运行五种开源方法，发现多数公开LiDAR数据集的轨迹均逆重力弯曲，倾角随距离线性增长，且符号随LiDAR单元而非方法变化。
 ◆揭示公开点云等效于每束仰角存在0.075至0.24度的单元级常值偏移，使平地呈浅锥形。
 ◆提出无需真值轨迹、利用数据集自身加速度计测量轨迹弯曲并估计各LiDAR单元仰角校正的方法。
 ◆五种方法校正后弯曲收敛至中位数0.02度内（除一方法两单元），七个单元中六个在留出序列验证达0.02度；KITTI原始记录五方法零点为0.185至0.203度，留出为0.200度。
 ◆在有水平参考的留出序列上，校正使116/118个方法-序列对弯曲减小、90/119个绝对位置误差降低超3%（9个升高），垂直误差减半。
 ◆发布校正参数及可写回校正记录的开源工具。</td></tr>
+<tr><td>2026-12-17</td><td>SAM-FoundationX: An Open-Source, End-to-End Perception Pipeline for Millimetre-Accurate Zero-Shot 6-DoF Pose Estimation<br><a href='http://arxiv.org/pdf/2612.29622'>论文</a></td><td>SAM-FoundationX提出一套开源、端到端的CAD-based 6-DoF物体姿态估计感知流水线，面向零件目录、相机配置和视觉条件可变的机器人工作单元，无需对目标物体进行神经网络微调。
+◆ 将文本提示分割、立体深度与姿态配准等预训练模型系统集成，在固定预训练网络的前提下实现零样本6-DoF位姿估计。
+◆ 采用SAM 3生成文本提示实例候选，并由FoundationPose将每个候选与CAD模型配准，形成可扩展的候选生成—配准流程。
+◆ 通过FoundationStereo的可行性感知立体对选择提供度量深度，同时兼容已有实测深度输入，增强不同传感配置下的部署适应性。
+◆ 引入几何反馈机制连接各阶段，包括可选CAD引导重分割、基于渲染的候选排序和跨视图姿态融合，以提升候选选择与位姿一致性。
+在BOP数据集和真实AgileX Piper机械臂的相机标定与抓取放置流程中验证了流水线，并讨论了组件集成、标定、候选选择及位姿接入机器人系统的影响与要求。</td></tr>
 <tr><td>2026-12-16</td><td>Learn Your Geometry: Camera Geometry-Aware Multi-View Transformers for View-Robust Robot Imitation Policies<br><a href='http://arxiv.org/pdf/2612.26913'>论文</a></td><td>本文提出Cam-GRIP，一种相机几何感知的多视图机器人模仿策略，用于提升相机配置变化下的视角泛化能力。
 ◆提出相对投影相机编码机制，利用标定内参和外参编码相机视锥间的投影关系。
 ◆将该编码融入多视图Transformer编码器，通过调制自注意力促进几何一致的跨视角特征聚合。
@@ -360,12 +366,6 @@
 ◆ 给出秩与零空间可辨识性测试，明确剩余歧义仅为刚体平移或绕运动固定点的尺度放大。
 实验表明，相较各数据集更优的单尺度基线，方法将平均旋转误差降低73%至78%，平移误差在Gazebo降低98%、EuRoC降低72%、AUTOLab 01降低9%。
 在AUTOLab 01上旋转SDP以数值精度认证全局最优，同时发现局部求解器100次随机启动中有3次陷入严格次优极小。</td></tr>
-<tr><td>2026-12-02</td><td>Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation<br><a href='http://arxiv.org/pdf/2612.04330'>论文</a> | <a href='https://github.com/yy-yi/StageCraft'>代码</a></td><td>提出免训练的智能体框架StageCraft，让机器人在执行前先“排练”动作，从而把隐含的空间假设变为可检查对象。
-◆ 构建可重置的铰接3D场景沙盒，支持基于RGB、深度、掩码、相机标定和机器人状态的任务相关场景迭代重建。
-◆ 设计闭环排练机制，排练失败后检查原因并修正动作或场景，再重新规划。
-◆ 在执行前审查轨迹是否满足任务准则，并校验源观测时效与速度限制，执行观测再反馈更新场景。
-◆ 用排练与执行证据持续保留和精炼可复用场景资产、铰接模型与技能。
-在34类任务46个实例上成功21个（45.65%），排练占控制步骤61.6%，共享成功下较Agent-as-Policy减少55.7%手臂动作命令和12.0%原生步骤。</td></tr>
 </tbody>
 </table>
 </div>
@@ -378,6 +378,57 @@
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-18</td><td>AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning<br><a href='http://arxiv.org/pdf/2612.31345'>论文</a></td><td>AuroRUA提出了一套面向开源机器人使用智能体的训练框架，通过合适工具封装与自训练方案提升VLM在机器人操作中的表现。◆设计互补工具集harness，为困难任务提供替代感知与执行方案，同时保持简单易学。◆提出反射微调ReF²T，从失败根因回合恢复探索，并借助审计智能体的反思指导“如何探索”，从而更有效地从自身错误恢复轨迹中学习。◆仅用LIBERO资产在纯仿真和单Franka臂上训练，却能泛化到真实未见物体、任务及未见AgileX Piper单臂与双臂设置。实验上，AuroRUA在LIBERO-PRO四套件达到80.9%成功率，在ManiSkill3上泛化优于先前方法，且执行速度比带大量推理的先前方法快5-50倍。</td></tr>
+<tr><td>2026-12-18</td><td>NaviWAM: Coupled World-Action Prediction for Embodied Navigation<br><a href='http://arxiv.org/pdf/2612.30565'>论文</a></td><td>NaviWAM提出耦合世界-动作预测框架，以轨迹监督配合下一帧特征预测，弥补动作标签对视觉变化约束不足。
+◆用视觉语言模型融合任务与长时视觉历史，条件化共享双流预测器，统一支持Policy轨迹预测和NF下一帧特征预测。
+◆通过共享参数与跨流注意力，让NF监督反向更新导航所用组件，并可用无轨迹标注的视频-指令对提供NF目标。
+◆同一目标支持离线目标域视频适应：目标视频贡献NF监督，源轨迹经回放保留Policy监督，部署时仅采样Policy而不生成未来视觉。
+在匹配数据和优化预算下，NF使RxR-CE SR/SPL提升1.5/2.2点，额外视频再提升3.2/2.4点至63.6/52.5；VLNVerse视频NF适应在无目标场景轨迹监督下将细/粗粒度SR提升6.91/7.07点。</td></tr>
+<tr><td>2026-12-18</td><td>PolicyProbe: Using Robot Policies to Prioritize and Evaluate Explanations of Embodied Skill<br><a href='http://arxiv.org/pdf/2612.30529'>论文</a></td><td>论文针对具身技能中难以言明的控制关系，提出PolicyProbe，用学习到的机器人策略作为可仪器化探针来识别候选控制关系。在拍球平衡任务中，六个合格人形策略通过共同结果负载评分和补充控制诊断对八个候选关系排序。研究分析256个人类观察者解释与192个VLM解释，交叉三种信息源及结构化/非结构化elicitation。
+◆将机器人策略用作探针，以优先筛选和评估具身技能解释中的候选控制关系。
+◆发现结构化elicitation提高解释完整性，策略衍生信息在不增加完整性的前提下提高固定模型面板中VLM解释与观察的一致性，且部分完整一致解释在反事实干预下获得模型条件支持。
+◆提出具身技能解释的两阶段框架：先识别并验证候选关系，再决定如何沟通，并用校准与敏感性分析刻画物理模型不确定性。</td></tr>
+<tr><td>2026-12-18</td><td>Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation<br><a href='http://arxiv.org/pdf/2612.30279'>论文</a></td><td>论文指出VLM奖励模型多在明显失败上评估，但在 competent 策略下关键挑战是识别接近成功的near-miss。
+◆提出按任务模拟确定完成边界，构造刚越界的near-miss与远距离gross failure，并系统测试13个judge在4个LIBERO套件上的表现。
+◆发现所有有效judge区分成功与near-miss的能力显著弱于区分gross failure，OpenVLA自主失败亦然；人类盲测显示两套件near-miss可被看出，第三套件接近图像可辨极限。
+◆量化best-of-three中near-miss平均抹去30-61%相对随机选择优势，并构造物体移动但仍成功的rollout，显示judge分数随位移下降且低于未动成功。
+◆揭示near-miss准确率在任务间差异大于judge间差异，benchmark分数高度依赖任务构成；微调near-miss在同套件新任务有效但难迁移到未见套件。
+建议reward-model benchmark单独报告near-miss准确率并展示其随任务难度变化。</td></tr>
+<tr><td>2026-12-18</td><td>Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness<br><a href='http://arxiv.org/pdf/2612.30218'>论文</a> | <a href='https://github.com/I-ESC/Etak'>代码</a></td><td>Etak提出一种无需训练的通用具身导航框架，组合现成VLM与VLN模型以理解任意形式请求并在任意环境到达目标。
+◆核心创新是演化关联记忆EAM，保留轨迹、原始帧和任务结果，使环境知识贴近原始经验并随每次任务演化。
+◆EAM按语义区域关联不同轨迹片段，推断机器人未完整走过的路线，并由新任务持续确认或修正这些关联。
+◆提出智能体导航框架，由VLM监督全任务、VLN执行局部目标，并用多层次验证在执行中捕获和纠正错误。
+◆构建多模态指令导航基准MMI-Nav，并在HM3D-OVON、A-EQA和MMI-Nav上与15种SOTA方法比较。
+实验显示Etak无需训练仍在三项基准所有指标上超越基线，成功率或LLM-Match绝对提升分别达25.0%、24.2%和29.4%至39.1%。</td></tr>
+<tr><td>2026-12-18</td><td>WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents<br><a href='http://arxiv.org/pdf/2612.30215'>论文</a></td><td>WorldWalker的核心贡献是把具身导航重构为通用智能体的一个子任务，使通用智能体同时具备物理与数字世界交互能力。
+◆提出WorldWalker-Harness，通过扩展通用编码智能体而非设计固定导航交互循环来支持长程导航。
+◆采用交错图文导航轨迹与通用智能体数据的监督微调，并在仿真中进行大规模闭环强化学习。
+◆使用在策略蒸馏将122B模型能力迁移至35B模型，兼顾效率与性能。
+在四个导航基准上，WorldWalker-122B平均成功率达83.4%，显著高于基座42.7%并超过GPT-6 Astra的79.2%。
+WorldWalker-35B经OPD和闭环RL后平均成功率达81.7%。</td></tr>
+<tr><td>2026-12-18</td><td>RoLT: Robot Learning with Text<br><a href='http://arxiv.org/pdf/2612.30082'>论文</a></td><td>RoLT重新思考机器人学习中VLA的必要性，提出一种仅用文本监督、兼容标准VLM训练的简单强方法。  
+◆ 通过预测稀疏Ramer-Douglas-Peucker动作，避免任务无关文本细节干扰并提升动作学习效率。  
+◆ 采用两个时间步视觉输入替代单时间步输入，缓解单步观测信息不足的问题。  
+在LIBERO、RoboTwin 2.0和RoboCasa-GR1上分别取得99.1%、88.9%和61.0%成功率，超过相似或更高训练预算的SOTA VLA。  
+结合标准LLM加速技术与plan-while-execute策略，完全消除机器人空闲时间。  
+并在三个基准上达到15-20Hz的最大控制频率。</td></tr>
+<tr><td>2026-12-18</td><td>LociNav: Pose-Indexed Visual Caching and Retrieval for Iterative Object-Goal Navigation<br><a href='http://arxiv.org/pdf/2612.30051'>论文</a></td><td>LociNav针对VLM导航智能体在连续目标中逐帧丢弃视觉特征、浪费探索信息与计算的问题，提出姿态索引的视觉缓存与检索机制。  
+◆ 维护随探索增长的姿态索引视觉特征存储，按空间地标与观察方向组织，在保持紧凑的同时保留不同视角。  
+◆ 新目标到来时用评分模型选取最相关历史观测，组装目标定制的紧凑记忆块并前置输入，且无需重编码、优化KV前缀复用以降低计算。  
+◆ 构建迭代目标导航数据集与基准，将HM3D ObjectNav和HM3D-OVON组织为连续目标tour，并纳入GOAT-Bench。  
+LociNav在多个基准上取得SOTA，连续目标越深优势越明显，同时实现超过3 Hz的端侧推理。</td></tr>
+<tr><td>2026-12-18</td><td>PrefNBV: Learning Next-Best-View Policy from Vision-Language Model Preferences for Robotic Grasping<br><a href='http://arxiv.org/pdf/2612.29877'>论文</a></td><td>PrefNBV提出一种面向机器人抓取的下一最佳视角策略学习框架，利用离线视觉语言模型对叠加预测抓取位姿的候选视角进行偏好排序，从而训练轻量网络从当前观测单次前向预测下一最佳视角。
+◆将VLM对“视角+抓取候选”的离线偏好转化为抓取感知的NBV监督信号，避免依赖手工几何或语义增益。
+◆设计抓取候选叠加的视角评分与排序机制，使视角选择直接服务于后续抓取成功。
+◆训练轻量NBV策略网络在推理时无需VLM查询或候选渲染，且评分时间随候选数增长近似恒定。
+仿真中抓取成功率77.5%高于最强基线69.5%，中止率由17.8%降至5.3%，64候选同CPU下比体素基线快2.3倍。
+真实机器人三个杂乱场景中15次成功14次，优于最强基线11次，表明离线VLM偏好是抓取感知主动感知的有效监督来源。</td></tr>
+<tr><td>2026-12-18</td><td>DexPrism: Decoupling Demonstration Futures into Latent Anticipation and Flow Correction for Dexterous VLAs<br><a href='http://arxiv.org/pdf/2612.29869'>论文</a></td><td>DexPrism提出一种面向灵巧操作的VLA训练框架，将演示未来解耦为两条互补监督路径，并共享灵巧适配的V-JEPA 2潜空间。
+◆ 动作条件未来潜对齐：通过仅训练时查询token监督VLM，使其因果特征提前预测臂手动力学。
+◆ 多模态特权流蒸馏：对比有无未来视觉潜与物体物理状态时的流策略输出，训练轻量因果残差适配器预测动作速度修正。
+部署时移除未来查询、视觉预测器和特权输入，仅保留残差适配器叠加于OpenPI π0.5，使用标准RGB、本体感知和语言输入。
+在11个DexJoCo任务上，随机物体平均成功率由52.0%升至62.6%，并在10/11任务上优于单路径变体，同时改善全场景随机化与多任务训练。
+该方法还可跨手部本体和模拟器迁移，在DexJoCoX与VTLA-Bench上分别取得33.9%和87.5%的成功率提升。</td></tr>
 <tr><td>2026-12-17</td><td>WAMology: What Matters in World Action Modeling<br><a href='http://arxiv.org/pdf/2612.29375'>论文</a></td><td>本文对世界动作模型（WAM）开展大规模实证研究，训练200余个策略并在四个基准完成超300万次闭环试验，系统厘清其关键设计选择。
 ◆解耦视频预训练、联合视频损失与动作对未来预测条件三项核心组件，量化各自对成功率和泛化的影响。
 ◆发现视频损失对LIBERO影响甚微，但在DROID训练下可将RoboLab成功率从38%降至3%，视频预训练主要在强视觉扰动和低数据场景关键。
@@ -406,51 +457,6 @@
 ◆揭示高到达率不等于安全：前沿LLM在中等人群下点目标/VLN到达率达78.1%/61.7%，但无机器人主动接触的安全到达率仅21.1%/12.5%。
 ◆相比离散控制，委派可降API成本至多62%却降低PointGoal SafeSR；10Hz预测护栏无需LLM调用即可提升SafeSR，异步缓冲加护栏无需重训，实时将 pooled SafeSR 提升5.2倍至32.8%，VLN达28.1%匹配人类。
 结论：实时社交导航须同时评估到达、避让与合规，并在决策间持续监督局部运动；RAC-Harness已在四足和人形机器人直接部署，可在云端调用时避让行人并保持移动。</td></tr>
-<tr><td>2026-12-17</td><td>CrossViewReasoner: Spatial Reasoning for Active Perception<br><a href='http://arxiv.org/pdf/2612.28172'>论文</a></td><td>论文提出CrossViewReasoner，用3D接地的跨视角空间推理指导主动感知中的下一步观测决策。
-◆构建分层问答数据集CrossView3D，提供局部视觉结构、跨视角物理实体关联和全局空间关系三级监督。
-◆微调视觉语言模型学习跨视角空间推理，并通过任务特定提示迁移到主动感知，无需额外视角规划监督或任务特定参数更新。
-◆支持跨视角主动定位与主动重建，模型可选取或预测附加视角以改进相对位姿估计，并序列获取信息观测以提升覆盖和重建质量。
-◆在SpatialUAV、多种位姿估计器、CARLA和真实校园场景验证同一微调VLM可指导不同视角规划接口和序列观测采集。</td></tr>
-<tr><td>2026-12-17</td><td>Spike-guided Distillation Enables Energy-Efficient Multimodal Reasoning<br><a href='http://arxiv.org/pdf/2612.28168'>论文</a></td><td>本文提出SpikeVLM，一个端到端脉冲引导知识蒸馏框架，将连续多模态表示转化为紧凑的事件驱动脉冲架构，以缓解大型视觉语言模型的高算力瓶颈。
-◆通过稳定跨层级时间脉冲动力学，弥合连续高维嵌入与离散脉冲时序之间的表征鸿沟。
-◆显式对齐时间聚合脉冲token与教师模型的视觉和语言流形，使SNN具备复杂跨模态推理能力。
-◆在静态与神经形态基准上，以稀疏突触事件运行仍保留最高92.5%的连续模型推理性能。
-◆仅需原模型4.6%的参数并将能耗降低84.3%，为具身智能和边缘机器人提供可扩展的高能效神经形态感知路径。</td></tr>
-<tr><td>2026-12-17</td><td>Stop Going Back and Forth: Closed-Loop Global Spatial Memory for Lifelong Object Navigation<br><a href='http://arxiv.org/pdf/2612.28129'>论文</a></td><td>本文针对终身物体导航中局部记忆碎片化、缺乏全局协调与历史反馈所引发的决策振荡问题，提出闭环全局空间记忆框架LoopNav。
-◆构建统一推理状态，融合全局空间上下文、近期决策与环境证据，以支撑闭环规划。
-◆采用语义、视觉与空间一致性过滤噪声观测，并将可信记忆与前沿统一整合到全局俯视地图。
-◆引入近期动作历史约束VLM规划，稳定决策并抑制往返震荡。
-在OGN、OVON和GOAT-Bench上取得最高成功率，较最强基线最高提升13.5个百分点，并将决策振荡失败率降至7.8%。
-在真实室内环境中完成75次试验中的63次，验证了其终身导航潜力。</td></tr>
-<tr><td>2026-12-17</td><td>ATHENA: A Task-agnostic Harness for Embodied Navigation Agents<br><a href='http://arxiv.org/pdf/2612.27944'>论文</a></td><td>本文提出ATHENA，一个最小化、任务无关的具身导航智能体框架，旨在摆脱固定工作流和任务专用模块。
-◆仅向VLM提供感知与移动两类工具，由智能体自主决定何时感知、移动或直接执行原语动作，无需任务特定设计。
-◆无需额外训练即可在四类任务六个基准上超越先前带真实移动的agentic harness，并在R2R-CE上以GPT-6-Astra达到86.0%成功率。
-◆在Unitree G1上完成真实世界多房间探索部署。
-分析表明评估配置本身可造成12个百分点成功率波动，且物体搜索的主要瓶颈是感知而非移动。
-停止验证、回溯等额外组件未带来一致增益，支持极简设计。</td></tr>
-<tr><td>2026-12-17</td><td>Lessons, Not Gradients: Experience-Driven Learning for Robotic Agents<br><a href='http://arxiv.org/pdf/2612.27860'>论文</a></td><td>论文提出经验驱动学习框架，使机器人无需微调冻结基础模型，即可通过任务导向自探索与自反思复用历史经验适应新任务。
-◆ 利用冻结视觉语言模型反思过去的观察、动作和结果，从成功与失败中提取高层洞见并固化，用于指导未来决策、动作选择与恢复。
-◆ 构建任务导向的自探索与自反思机制，使机器人策略能随迭代交互积累经验而持续提升。
-◆ 引入基于视频演示的上下文学习，以减少适应新任务所需的机器人—环境交互次数。
-◆ 在RoboDojo上加权平均任务分较PyRUA-Lean提升5.8分；五次上下文学习迭代后，视频演示比仅交互学习再提升10.15分，且模型参数保持固定。</td></tr>
-<tr><td>2026-12-17</td><td>Reading the Up Axis in the Gripper Plane: What Should a Vision-Language Model Report?<br><a href='http://arxiv.org/pdf/2612.27774'>论文</a></td><td>本文研究机器人将抓取物体直立放置时，视觉语言模型应如何报告夹爪平面内的上轴线。
-◆系统比较指点两端、角度、对引导线角度、左右偏差和候选线字母等格式，发现七个未微调开源模型中指点在15度内读数上中位数领先其他格式21至31个百分点。
-◆在Qwen3.8-27B上微调三种格式后，指点与直接说角度效果相近，且均比字母候选线高14至17个百分点。
-◆微调为指点后，模型在八类形状近800个模拟抓取状态中达到80%至83%的轴线读取率。
-◆告知哪端朝上并二次校正后，六个可直立类别中93%至94%的可直立状态被正确放置。
-◆该结果优于仅靠形状先验的掩码几何、两个同数据小模型（至少低12个百分点）及投影重建读取器（二次读取后低8.5至13.3个百分点）。</td></tr>
-<tr><td>2026-12-17</td><td>Touch to Trust: Checking Vision-Language Claims by Touch Before Acting in Glovebox Waste Sorting<br><a href='http://arxiv.org/pdf/2612.27750'>论文</a></td><td>本文提出把视觉语言模型对容器的判断视为待核验“声明”，用低成本物理探针检验，并在仍不确定时转交人工，以降低手套箱废物分拣风险。
-◆ 构建统一粒子信念，融合VLM、透壁电容指尖、3厘米抬升称重和侧向摇晃四类证据。
-◆ 采用带拒绝选项的非对称贝叶斯放置规则，把安全检查与自主决策显式分离。
-◆ 设计Visual Causal-chain Bookmarking表格信用分配学习器，仅凭最终分数学习何时探测与何处放置，无需物理模型即可解释量化原始传感器读数。
-◆ 在MuJoCo中用17个单组件消融机器人、同一400场景和真实Qwen3-VL-8B声明做精确配对测试。
-结果显示检查VLM比盲信更安全（1.25%对3.5%不安全，p=0.004）但77.25%移交人工，摇晃使无需帮助分拣率从21%升至53.5%，且传感器按同一测量方程模拟故精度为上界。</td></tr>
-<tr><td>2026-12-16</td><td>COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks<br><a href='http://arxiv.org/pdf/2612.27404'>论文</a></td><td>COOK-E提出面向长期厨房任务的人机协作基准，包含五个长期厨房任务，覆盖顺序与并行协作、精细操作、时间依赖约束和共享资源约束。◆构建融合视觉语言模型与自定义状态引擎的自适应人类伙伴，以支持动态协作评估。◆将推理延迟纳入人机协作评测，并综合完成率、团队效率、人类负担、人类延迟时间、机器人贡献和响应等指标。◆系统评估前沿通用具身智能体与视觉语言动作模型，揭示人机团队在仿真和真实世界中平均表现不如人类单独工作。失败并非源于单一能力瓶颈，而是操作不精确、规划不足和高推理延迟的叠加效应，导致共享空间受阻并需要人类补救。该基准为诊断和推进实用人机协作提供了全面评测框架。</td></tr>
-<tr><td>2026-12-16</td><td>Act to See: Evolving Articulated Memory for Vision-Language Manipulation<br><a href='http://arxiv.org/pdf/2612.27082'>论文</a> | <a href='https://lauyihong.github.io/act2see/'>代码</a></td><td>论文提出Act2See，一个由视觉语言模型引导、面向单臂机器人关节物体操作的结构化记忆框架，将显式URDF几何与关节参数、任务进度和交互结果统一保存。规划器结合该记忆与当前观察决定探测、操作或停止，每次交互后用RGB-D和工具中心点轨迹更新关节估计，融合对齐深度更新部件几何并写回URDF，以指导后续线性或圆形操作。在关节重建和真实机器人实验中，Full Act2See在抽屉5/5、门4/5成功，消融与先验记忆案例显示保留结构会改变后续行为。
-◆提出显式URDF与任务进度、交互结果分离记录的结构化记忆，使运动学知识可随交互持续保留和更新。
-◆设计记忆驱动的闭环规划，让机器人自主决定探测取证、执行操作或终止当前目标。
-◆利用RGB-D和工具中心点轨迹联合更新关节与部件几何，并将更新后的URDF用于后续线性或圆形操作。</td></tr>
-<tr><td>2026-12-16</td><td>MemFrontier: Unifying Memory and Exploration for Long-Term Robot Navigation<br><a href='http://arxiv.org/pdf/2612.26544'>论文</a></td><td>MemFrontier提出面向半静态环境的长期物体目标导航框架，用单一可查询视觉记忆统一“探索搜索”与“历史回忆”两种行为。◆将带位姿RGB-D关键帧与表示未探索信息丰富方向的视觉前沿存入共享嵌入空间，避免分离使用稠密3D地图和持久场景图。◆设计统一的检索-验证流水线，用视觉语言模型同时评估关键帧和视觉前沿，匹配关键帧可定位为3D目标直接导航，检索失败则激活目标一致的历史前沿继续探索。◆机器人到达后验证目标存在并在检测变化时更新记忆，从而支持半静态场景中的鲁棒运行。◆无需稠密重建或任务特定微调，实现零样本最先进性能，并兼顾高效目标发现与可靠重访。</td></tr>
 </tbody>
 </table>
 </div>
@@ -463,6 +469,18 @@
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-18</td><td>SAGE: A Few-Shot Adaptive Model for Semantic-Geometric Scene Understanding<br><a href='http://arxiv.org/pdf/2612.30745'>论文</a></td><td>本文提出少样本多任务场景理解新设定并推出SAGE模型，使单一模型仅凭少量标注图像即可适应新环境，并联合预测语义分割、深度和表面法线。
+◆ 首次形式化少样本多任务场景理解设定，要求模型从少量标注图像快速适应新部署环境。
+◆ 设计共享查询架构与任务专用解码头，语义分割头利用CLIP目标类别文本嵌入对查询进行分类。
+◆ 采用Hypersim大规模合成数据预训练以获取通用语义—几何表示，再用LoRA高效适配并保留联合表示。
+◆ 在NYU Depth v2、Cityscapes、DIODE、KITTI和VKITTI2上验证，仅用24张标注图像即可在三项任务上匹配或超越使用更多数据训练的最先进方法。</td></tr>
+<tr><td>2026-12-18</td><td>PICS: a billion-scale 3D point cloud dataset of synthetic indoor environments<br><a href='http://arxiv.org/pdf/2612.30678'>论文</a> | <a href='https://merizetm.github.io/PICS/'>代码</a></td><td>PICS是面向室内住宅环境、完全由程序生成并自动标注的大规模3D点云数据集，旨在缓解室内点云获取与标注成本高的问题。  
+◆ 采用程序化生成实现无人工输入的场景构建与标注，可生成近乎无限且多样的室内3D场景。  
+◆ 基于虚拟TLS传感器和物理仿真生成高密度、含伪影与遮挡的真实感点云，贴近真实扫描特性。  
+◆ 数据集覆盖超650亿点、10万平方米、80个语义类，是规模最大的室内合成点云实例与语义分割数据集。  
+实验表明，PICS作为预训练数据在INLUT3D和3DSES上平均提升mIoU 3.6%，较从头训练平均提升14.3%并缩短训练时间。  
+作者已公开发布标注点云及原始3D场景。</td></tr>
+<tr><td>2026-12-18</td><td>ViRaD: Learning 4D Radar Semantics from Vision Foundation Model with Geometric Consistency<br><a href='http://arxiv.org/pdf/2612.29900'>论文</a></td><td>本文针对4D雷达点云稀疏噪声、标注稀缺导致逐点语义学习困难的问题，提出利用同步相机图像在训练时迁移视觉基础模型表示、推理时仅用雷达的方案。作者发现直接点对像素蒸馏即使跨数据集扩大预训练也难优于从头训练，根源是投影雷达回波与图像中同一物理表面区域存在几何不一致，导致视觉监督不可靠。◆ 提出ViRaD，首个在逐点粒度将视觉基础模型蒸馏到4D雷达的框架。◆ 设计基于单目度量深度的几何一致性过滤器，在预训练中剔除不可靠的雷达—图像对应。◆ 结合点保留稀疏雷达骨干与一致性过滤，缓解几何不一致引起的负迁移。在View-of-Delft和MAN TruckScenes上，ViRaD一致提升雷达仅语义分割，并以一半标注数据超过全监督基线。</td></tr>
 <tr><td>2026-12-16</td><td>CoFields: Learning Continuous Co-Membership Fields for 3D Instance Segmentation<br><a href='http://arxiv.org/pdf/2612.26390'>论文</a></td><td>CoFields提出一种新的连续共成员场表示，将3D实例分割重构为学习连续场。其核心是在连续边空间建模对象关系，直接预测任意两个3D位置是否属于同一物体。
 ◆采用高斯基函数从多视图掩码学习该场，每个基联合建模两个空间邻域之间的关系。
 ◆高斯端点中心独立于场景重建所用高斯进行学习，使基能适应实例结构并连接空间分离的对象部件。
@@ -524,23 +542,6 @@
 ◆系统训练并评估不同模态组合及昼夜场景，验证LiDAR主动感知在夜间RGB退化时具有显著互补优势。
 ◆构建并公开一个同步RGB与多通道LiDAR图像的标注语义分割数据集，促进多模态感知研究。
 实验表明，在ViT-Base/16骨干下夜间mIoU由52.6%提升至74.0%，白天性能与RGB基线相当。</td></tr>
-<tr><td>2026-11-27</td><td>Perception Modules Meet End-to-End Driving<br><a href='http://arxiv.org/pdf/2611.38219'>论文</a></td><td>本文提出一种连接模块化与端到端自动驾驶的方法，将感知模块作为训练阶段的教师，把视觉骨干网络token压缩为紧凑且面向驾驶的表示，从而在不增加推理时感知模块的情况下提升端到端驾驶模型。
-其核心机制是利用感知监督蒸馏驾驶相关视觉信息，并保持方法对驾驶模型骨干的通用性。
-◆ 语义分割引导：采用门控自编码器从图像patch token中去除与驾驶无关的背景成分。
-◆ 目标检测引导：将检测对象和规划轨迹相似的场景级register token在表示空间中拉近。
-作者在ViT和ResNet-34六种端到端模型上验证方法有效性，NAVSIM实验显示所有模型一致提升，如DrivoR提升1.4 EPDMS、DiffusionDrive提升1.0 EPDMS。
-同时，该方法推理开销极小，说明感知教师可在训练期增强端到端模型而无需部署时额外感知计算。</td></tr>
-<tr><td>2026-11-26</td><td>CoHiD: Confidence-Aware Hyperbolic Image-to-LiDAR Distillation for LiDAR Representation Learning<br><a href='http://arxiv.org/pdf/2611.38061'>论文</a></td><td>CoHiD提出一种面向LiDAR表征学习的置信度感知双曲图像到LiDAR蒸馏框架，在不依赖密集3D标注的情况下，将预训练视觉基础模型的语义知识迁移到LiDAR表征中。
-◆ 创新性地将跨模态特征嵌入单位Poincaré球的双曲空间，并以双曲径向距离作为置信度代理，从而突出信息量高的教师信号、抑制不确定监督。
-◆ 设计像素到点、超像素到超点以及全局对齐三种互补尺度的蒸馏，实现细粒度、区域级和场景级语义知识的选择性结构化迁移。
-◆ 通过超像素到超点对齐降低对单点对应误差的敏感性，增强跨模态语义一致性与蒸馏鲁棒性。
-在五个大规模自动驾驶基准设置上的实验表明，CoHiD提升了下游LiDAR语义分割性能，并在数据损坏和跨域偏移下表现出更强鲁棒性。</td></tr>
-<tr><td>2026-11-25</td><td>Ask to Land: Learning a Mask-Conditioned Open-Vocabulary Landing Policy via Differentiable Physics<br><a href='http://arxiv.org/pdf/2611.34020'>论文</a></td><td>本文提出Ask to Land，一种掩码条件框架，使四旋翼能根据自然语言描述降落到静态或随机运动的各类平台。  
-◆ 将冻结的开放词汇感知前端YOLO-World与MobileSAM同可微物理学习控制策略集成，实现语言提示到闭环降落的端到端衔接。  
-◆ 以实时、任务无关的语义分割掩码作为策略输入，不依赖文本嵌入或类别标签，无需目标特定微调即可选择并降落到提示目标。  
-◆ 利用BPTT优化控制策略，并设计兼顾视觉对齐、高度自适应下降速度和稳定控制的奖励函数。  
-◆ 策略在下降过程中持续跟踪动态目标运动，支持随机移动平台的闭环着陆。  
-真实世界部署验证了方法对多种用户指定静态与移动物体的有效着陆能力。</td></tr>
 </tbody>
 </table>
 </div>
@@ -654,8 +655,8 @@
 <table>
 <thead><tr><th>项目</th><th>Stars</th><th>简介</th></tr></thead>
 <tbody>
-<tr><td><a href='https://github.com/hku-mars/FAST_LIO'>FAST_LIO</a></td><td>5503</td><td>A computationally efficient and robust LiDAR-inert</td></tr>
-<tr><td><a href='https://github.com/hku-mars/FAST-LIVO2'>FAST-LIVO2</a></td><td>4994</td><td>FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo</td></tr>
+<tr><td><a href='https://github.com/hku-mars/FAST_LIO'>FAST_LIO</a></td><td>5508</td><td>A computationally efficient and robust LiDAR-inert</td></tr>
+<tr><td><a href='https://github.com/hku-mars/FAST-LIVO2'>FAST-LIVO2</a></td><td>4996</td><td>FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo</td></tr>
 <tr><td><a href='https://github.com/hku-mars/r3live'>r3live</a></td><td>2502</td><td>A Robust, Real-time, RGB-colored, LiDAR-Inertial-V</td></tr>
 <tr><td><a href='https://github.com/hku-mars/FAST-LIVO'>FAST-LIVO</a></td><td>1669</td><td>A Fast and Tightly-coupled Sparse-Direct LiDAR-Ine</td></tr>
 <tr><td><a href='https://github.com/hku-mars/loam_livox'>loam_livox</a></td><td>1633</td><td>A robust LiDAR Odometry and Mapping (LOAM) package</td></tr>
@@ -663,28 +664,28 @@
 <tr><td><a href='https://github.com/hku-mars/Point-LIO'>Point-LIO</a></td><td>1411</td><td>Point-LIO</td></tr>
 <tr><td><a href='https://github.com/hku-mars/livox_camera_calib'>livox_camera_calib</a></td><td>1331</td><td>This repository is used for automatic calibration </td></tr>
 <tr><td><a href='https://github.com/hku-mars/FAST-Calib'>FAST-Calib</a></td><td>1166</td><td>A Handy Extrinsic Calibration Tool for LiDAR-camer</td></tr>
-<tr><td><a href='https://github.com/hku-mars/SUPER'>SUPER</a></td><td>1150</td><td>SUPER</td></tr>
+<tr><td><a href='https://github.com/hku-mars/SUPER'>SUPER</a></td><td>1152</td><td>SUPER</td></tr>
 <tr><td><a href='https://github.com/hku-mars/BALM'>BALM</a></td><td>965</td><td>An efficient and consistent bundle adjustment for </td></tr>
 <tr><td><a href='https://github.com/hku-mars/ikd-Tree'>ikd-Tree</a></td><td>822</td><td>This repository provides implementation of an incr</td></tr>
 <tr><td><a href='https://github.com/hku-mars/r2live'>r2live</a></td><td>788</td><td>R2LIVE: A Robust, Real-time, LiDAR-Inertial-Visual</td></tr>
 <tr><td><a href='https://github.com/hku-mars/STD'>STD</a></td><td>754</td><td>A 3D point cloud descriptor for place recognition</td></tr>
 <tr><td><a href='https://github.com/hku-mars/ImMesh'>ImMesh</a></td><td>752</td><td>ImMesh: An Immediate LiDAR Localization and Meshin</td></tr>
-<tr><td><a href='https://github.com/hku-mars/VoxelMap'>VoxelMap</a></td><td>742</td><td>一种高效的概率自适应体素映射方法，用于激光雷达里程计，提升定位精度和效率。</td></tr>
-<tr><td><a href='https://github.com/hku-mars/Voxel-SLAM'>Voxel-SLAM</a></td><td>714</td><td>Voxel-SLAM</td></tr>
+<tr><td><a href='https://github.com/hku-mars/VoxelMap'>VoxelMap</a></td><td>741</td><td>一种高效的概率自适应体素映射方法，用于激光雷达里程计，提升定位精度和效率。</td></tr>
+<tr><td><a href='https://github.com/hku-mars/Voxel-SLAM'>Voxel-SLAM</a></td><td>715</td><td>Voxel-SLAM</td></tr>
 <tr><td><a href='https://github.com/hku-mars/M-detector'>M-detector</a></td><td>689</td><td>M-detector</td></tr>
 <tr><td><a href='https://github.com/hku-mars/mlcc'>mlcc</a></td><td>646</td><td>Fast and Accurate Extrinsic Calibration for Multip</td></tr>
-<tr><td><a href='https://github.com/hku-mars/ROG-Map'>ROG-Map</a></td><td>645</td><td>ROG-Map</td></tr>
+<tr><td><a href='https://github.com/hku-mars/ROG-Map'>ROG-Map</a></td><td>646</td><td>ROG-Map</td></tr>
 <tr><td><a href='https://github.com/hku-mars/HBA'>HBA</a></td><td>631</td><td>[RAL 2023] A globally consistent LiDAR map optimiz</td></tr>
-<tr><td><a href='https://github.com/hku-mars/MARSIM'>MARSIM</a></td><td>607</td><td>MARSIM是一款轻量级、点云逼真的LiDAR无人机模拟器。</td></tr>
+<tr><td><a href='https://github.com/hku-mars/MARSIM'>MARSIM</a></td><td>608</td><td>MARSIM是一款轻量级、点云逼真的LiDAR无人机模拟器。</td></tr>
 <tr><td><a href='https://github.com/hku-mars/IKFoM'>IKFoM</a></td><td>575</td><td>A computationally efficient and convenient toolkit</td></tr>
 <tr><td><a href='https://github.com/hku-mars/GS-SDF'>GS-SDF</a></td><td>557</td><td>[IROS 2025] LiDAR-Augmented Gaussian Splatting and</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LTAOM'>LTAOM</a></td><td>519</td><td>LTAOM</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LIV_handhold_2'>LIV_handhold_2</a></td><td>498</td><td>LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3</td></tr>
-<tr><td><a href='https://github.com/hku-mars/Swarm-LIO2'>Swarm-LIO2</a></td><td>477</td><td>[T-RO 24] Swarm-LIO2: Decentralized, Efficient LiD</td></tr>
-<tr><td><a href='https://github.com/hku-mars/btc_descriptor'>btc_descriptor</a></td><td>382</td><td>btc_descriptor</td></tr>
-<tr><td><a href='https://github.com/hku-mars/D-Map'>D-Map</a></td><td>351</td><td>D-Map provides an efficient occupancy mapping appr</td></tr>
+<tr><td><a href='https://github.com/hku-mars/Swarm-LIO2'>Swarm-LIO2</a></td><td>478</td><td>[T-RO 24] Swarm-LIO2: Decentralized, Efficient LiD</td></tr>
+<tr><td><a href='https://github.com/hku-mars/btc_descriptor'>btc_descriptor</a></td><td>383</td><td>btc_descriptor</td></tr>
+<tr><td><a href='https://github.com/hku-mars/D-Map'>D-Map</a></td><td>352</td><td>D-Map provides an efficient occupancy mapping appr</td></tr>
 <tr><td><a href='https://github.com/hku-mars/DALIO'>DALIO</a></td><td>294</td><td>Degeneracy-Aware, Efficient LiDAR-Inertial Odometr</td></tr>
-<tr><td><a href='https://github.com/hku-mars/UMI-3D'>UMI-3D</a></td><td>284</td><td>UMI-3D SLAM and Data Processing Pipeline: https://</td></tr>
+<tr><td><a href='https://github.com/hku-mars/UMI-3D'>UMI-3D</a></td><td>286</td><td>UMI-3D SLAM and Data Processing Pipeline: https://</td></tr>
 <tr><td><a href='https://github.com/hku-mars/M2Mapping'>M2Mapping</a></td><td>275</td><td>[ICRA 2025] Neural Surface Reconstruction and Rend</td></tr>
 <tr><td><a href='https://github.com/hku-mars/IPC'>IPC</a></td><td>259</td><td>Integrated Planning and Control for Quadrotor Navi</td></tr>
 <tr><td><a href='https://github.com/hku-mars/SLAM-HKU-MaRS-LAB'>SLAM-HKU-MaRS-LAB</a></td><td>247</td><td>In this repository, we present our research works </td></tr>
@@ -693,7 +694,7 @@
 <tr><td><a href='https://github.com/hku-mars/dyn_small_obs_avoidance'>dyn_small_obs_avoidance</a></td><td>231</td><td>dyn_small_obs_avoidance</td></tr>
 <tr><td><a href='https://github.com/hku-mars/decentralized_loam'>decentralized_loam</a></td><td>223</td><td>decentralized_loam</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LAMM'>LAMM</a></td><td>220</td><td>LAMM</td></tr>
-<tr><td><a href='https://github.com/hku-mars/FAST-LIVO-RS'>FAST-LIVO-RS</a></td><td>166</td><td>FAST-LIVO-RS 是一种考虑卷帘快门效应的激光雷达-惯性-视觉里程计系统。</td></tr>
+<tr><td><a href='https://github.com/hku-mars/FAST-LIVO-RS'>FAST-LIVO-RS</a></td><td>168</td><td>FAST-LIVO-RS 是一种考虑卷帘快门效应的激光雷达-惯性-视觉里程计系统。</td></tr>
 <tr><td><a href='https://github.com/hku-mars/iBTC'>iBTC</a></td><td>158</td><td>iBTC</td></tr>
 <tr><td><a href='https://github.com/hku-mars/PULSAR'>PULSAR</a></td><td>149</td><td>PULSAR</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LiDAR-UAV-Autonomy'>LiDAR-UAV-Autonomy</a></td><td>123</td><td>LiDAR-UAV-Autonomy</td></tr>
@@ -711,10 +712,10 @@
 <tr><td><a href='https://github.com/ethz-asl/voxblox'>voxblox</a></td><td>1697</td><td>A library for flexible voxel-based mapping, mainly</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/okvis'>okvis</a></td><td>1376</td><td>OKVIS: Open Keyframe-based Visual-Inertial SLAM.</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/segmap'>segmap</a></td><td>1096</td><td>A map representation based on 3D segments </td></tr>
-<tr><td><a href='https://github.com/ethz-asl/lidar_align'>lidar_align</a></td><td>1070</td><td>A simple method for finding the extrinsic calibrat</td></tr>
+<tr><td><a href='https://github.com/ethz-asl/lidar_align'>lidar_align</a></td><td>1072</td><td>A simple method for finding the extrinsic calibrat</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/hfnet'>hfnet</a></td><td>890</td><td>From Coarse to Fine: Robust Hierarchical Localizat</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/mav_active_3d_planning'>mav_active_3d_planning</a></td><td>716</td><td>Modular framework for online informative path plan</td></tr>
-<tr><td><a href='https://github.com/ethz-asl/mav_trajectory_generation'>mav_trajectory_generation</a></td><td>676</td><td>Polynomial trajectory generation and optimization,</td></tr>
+<tr><td><a href='https://github.com/ethz-asl/mav_trajectory_generation'>mav_trajectory_generation</a></td><td>677</td><td>Polynomial trajectory generation and optimization,</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/polygon_coverage_planning'>polygon_coverage_planning</a></td><td>672</td><td>Coverage planning in general polygons with holes.</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/dynablox'>dynablox</a></td><td>628</td><td>Real-time detection of diverse dynamic objects in </td></tr>
 <tr><td><a href='https://github.com/ethz-asl/aerial_mapper'>aerial_mapper</a></td><td>622</td><td>Real-time Dense Point Cloud, Digital Surface Map (</td></tr>
@@ -725,9 +726,9 @@
 <tr><td><a href='https://github.com/ethz-asl/COIN-LIO'>COIN-LIO</a></td><td>530</td><td>🪙 COIN-LIO: Complementary Intensity-Augmented LiDA</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/hand_eye_calibration'>hand_eye_calibration</a></td><td>521</td><td>Python tools to perform time-synchronization and h</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/voxblox-plusplus'>voxblox-plusplus</a></td><td>466</td><td>A volumetric object-level semantic mapping framewo</td></tr>
-<tr><td><a href='https://github.com/ethz-asl/mav_control_rw'>mav_control_rw</a></td><td>460</td><td>Control strategies for rotary wing Micro Aerial Ve</td></tr>
+<tr><td><a href='https://github.com/ethz-asl/mav_control_rw'>mav_control_rw</a></td><td>461</td><td>Control strategies for rotary wing Micro Aerial Ve</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/nbvplanner'>nbvplanner</a></td><td>456</td><td>A real-time capable exploration and inspection pat</td></tr>
-<tr><td><a href='https://github.com/ethz-asl/BIEVR-LIO'>BIEVR-LIO</a></td><td>386</td><td>[RSS 2026] 🦫 BIEVR-LIO: Robust LiDAR-Inertial Odom</td></tr>
+<tr><td><a href='https://github.com/ethz-asl/BIEVR-LIO'>BIEVR-LIO</a></td><td>388</td><td>[RSS 2026] 🦫 BIEVR-LIO: Robust LiDAR-Inertial Odom</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/panoptic_mapping'>panoptic_mapping</a></td><td>334</td><td>A flexible submap-based framework towards spatio-t</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/vgn'>vgn</a></td><td>313</td><td>Real-time 6 DOF grasp detection in clutter.</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/okvis_ros'>okvis_ros</a></td><td>305</td><td>OKVIS: Open Keyframe-based Visual-Inertial SLAM (R</td></tr>
@@ -767,4 +768,4 @@
 
 ---
 > 本列表自动生成 | [反馈问题](https://github.com/your-repo/issues)
-> 更新于: 2026.12.20
+> 更新于: 2026.12.21
