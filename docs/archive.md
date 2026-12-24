@@ -1,4 +1,4 @@
-# 历史论文归档 (2026.12.23)
+# 历史论文归档 (2026.12.24)
 
 > 所有历史论文完整归档，按分类展示
 
@@ -6,14 +6,14 @@
 <summary>分类目录</summary>
 <ol>
 <li><a href='#slam'>SLAM (448篇)</a></li>
-<li><a href='#sfm'>SFM (203篇)</a></li>
+<li><a href='#sfm'>SFM (204篇)</a></li>
 <li><a href='#image-matching'>Image Matching (97篇)</a></li>
 <li><a href='#obstacle-avoidance'>Obstacle Avoidance (192篇)</a></li>
 <li><a href='#navigation'>Navigation (210篇)</a></li>
 <li><a href='#motion-planning'>Motion Planning (313篇)</a></li>
-<li><a href='#sensor-calibration'>Sensor Calibration (165篇)</a></li>
+<li><a href='#sensor-calibration'>Sensor Calibration (168篇)</a></li>
 <li><a href='#vlm'>VLM (20篇)</a></li>
-<li><a href='#robot-vlm'>Robot VLM (709篇)</a></li>
+<li><a href='#robot-vlm'>Robot VLM (713篇)</a></li>
 <li><a href='#robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (82篇)</a></li>
 <li><a href='#robot-vpr'>Robot VPR (31篇)</a></li>
 </ol>
@@ -87,11 +87,11 @@
 ◆引入圆形位置识别与可撤销分组闭环管理，以应对海上重复结构和错误闭环。
 在REFRACT九次共241 km、17.6小时、400 m至27.5 km量程的航行中，雷达单独里程计在七次运行上漂移低于现有方法，加罗盘后九次均优于所有基线且唯一全程跟踪。
 系统还可在无先验位置下跨运行重定位，半数起点在6.6 km内完成首次重定位，且未出现错误位置的首次重定位。</td></tr>
-<tr><td>2026-12-16</td><td>ScaleUWB: Ultra-Wideband Localization via Incremental Anchor Self-Calibration<br><a href='http://arxiv.org/pdf/2612.26277'>论文</a></td><td>本文提出ScaleUWB，一种无需预先测量锚点坐标或辅助传感器、可自主扩展并在线校准锚点网络的可扩展UWB定位框架。  
-◆ 设计高效时分信号调度，在有限低功耗通信预算内完成锚点发现与标签定位。  
-◆ 提出自扩展锚点自校准机制，基于设备间距离测量增量扩展网络，并用交叉验证门控与Huber鲁棒滤波抑制误差传播。  
-◆ 设计分阶段自校准方法，联合消除各锚点测距偏差与锚点网络残余坐标误差。  
-在真实森林场景中以背包LiDAR-SLAM轨迹为高精度参考验证，定位中位误差约15.4 cm、RMSE约19.3 cm，实现了大规模基础设施无关的UWB定位。</td></tr>
+<tr><td>2026-12-16</td><td>ScaleUWB: Ultra-Wideband Localization via Incremental Anchor Self-Calibration<br><a href='http://arxiv.org/pdf/2612.26277'>论文</a></td><td>本文提出ScaleUWB，一种无需预先测量锚点坐标或辅助传感器的可扩展UWB定位框架，通过增量锚点发现与在线自校准自主扩展并校准锚点网络。
+◆ 设计高效时分信号调度机制，在有限低功耗通信预算内同时完成锚点发现与标签定位。
+◆ 提出自扩展锚点自校准方法，利用设备间距离测量增量扩展网络，并通过交叉验证门控和Huber鲁棒滤波集成新锚点、抑制误差传播。
+◆ 引入分阶段自校准机制，联合消除各锚点测距偏差与锚点网络残余坐标误差。
+在真实森林环境中以背包LiDAR-SLAM轨迹为高精度参考，实验取得约15.4 cm中位定位精度和19.3 cm RMSE，验证了大规模无基础设施UWB定位的有效性。</td></tr>
 <tr><td>2026-12-16</td><td>Coop3rSLAM: Infrastructure-less Cooperative SLAM with Feed-forward 3D Reconstruction Priors<br><a href='http://arxiv.org/pdf/2612.25705'>论文</a></td><td>Coop3rSLAM提出一种去中心化、无基础设施的单目协作SLAM框架，利用视觉基础模型的稠密3D重建先验提升多智能体地图一致性与定位精度。其核心是解耦局部轨迹优化与跨智能体对齐，将接收到的同伴关键帧直接重定位到本地地图，使多智能体合并与对齐转化为轻量直接对应问题。
 ◆用视觉基础模型稠密3D重建先验替代稀疏视觉特征交换，支撑无基础设施协作SLAM。
 ◆解耦局部优化与跨智能体对齐，通过同伴关键帧重定位把联合PGO式耦合对齐变成轻量直接对应，抑制误差累积与地图变形。
@@ -2677,12 +2677,13 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='sfm'>SFM (203篇)</h2>
+<h2 id='sfm'>SFM (204篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-23</td><td>Memor: Scaling Flexible Memory Decoding for Spatial Intelligence<br><a href='http://arxiv.org/pdf/2612.38632'>论文</a></td><td>Memor提出用姿态与几何预训练构建统一潜在场景记忆，使不同空间智能任务能用各自查询读取同一记忆。◆统一记忆接口：同一套权重支持3D点、相机光线、语言及噪声token等查询，并可离线处理全部视图或在线随视图到达构建记忆。◆规模化能力：6B参数下成为离线与在线最准确的前馈重建模型，无需光束法平差即可在最多2048视图上匹配或超越SfM。◆高效任务适配：冻结骨干仅训练任务解码器，以少量预训练GPU时长在4D跟踪、3D语言定位、机器人导航及静态动态新视角合成中媲美或超越专用方法。◆可扩展验证：四类任务均随预训练所见图像增多而提升，表明姿态与几何预训练可产生通用可迁移记忆。作者将发布模型、基准与训练配方。</td></tr>
 <tr><td>2026-12-22</td><td>Identifying Semantic Changes Across Arbitrary Resolutions<br><a href='http://arxiv.org/pdf/2612.36230'>论文</a></td><td>本文首次提出任意分辨率下的双时相遥感语义变化检测任务，并构建统一框架以应对分辨率差异导致的语义不一致与变化失真。
 ◆提出语义融合模块SFM，将任务特定表征与分辨率一致的语义先验融合，缓解跨分辨率语义表征差异。
 ◆提出变化增强模块CEM，引入互补变化信息抑制分辨率诱导畸变并保留真实时序变化。
@@ -3955,11 +3956,10 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆ 采用候选位移分箱而非直接回归来估计相邻图块间相对平移，增强平移配准的稳健性。
 在600对独立采集的真实材料显微图块测试集上，MicroGlue较原始SuperPoint+LightGlue基线将SR@8和SR@13分别提升31.17和31.33个百分点。
 结果表明该方法在材料显微图像平移配准上优于基线，为宽场显微拼接及后续分析提供了可行方案。</td></tr>
-<tr><td>2026-12-01</td><td>Accurate and robust 3D reconstruction of wind turbine blade leading edges from high-resolution images<br><a href='http://arxiv.org/pdf/2612.01372'>论文</a></td><td>本文面向风电叶片前缘侵蚀监测，提出一种基于高分辨率图像的三维重建方法，以应对无纹理表面、背景运动和图像重叠有限等导致现有方法失效的挑战。该方法将单目深度估计与稠密图像匹配融入稀疏重建框架，显著提升了前缘三维重建的精度与鲁棒性。实验表明，其重投影误差较商业和开源稀疏三维重建软件至少降低38%。  
-◆ 提出融合单目深度估计与稠密图像匹配的稀疏重建框架，提升无纹理、低重叠条件下的重建鲁棒性。  
-◆ 实现优于商业和开源稀疏重建软件的精度，重投影误差至少降低38%。  
-◆ 提出面向高斯泼溅的损失项，实现无缺失块的稠密重建并保留精细表面细节。  
-总体而言，该工作为风电叶片前缘侵蚀监测提供了更准确、稳健且细节完整的三维重建手段。</td></tr>
+<tr><td>2026-12-01</td><td>Accurate and robust 3D reconstruction of wind turbine blade leading edges from high-resolution images<br><a href='http://arxiv.org/pdf/2612.01372'>论文</a></td><td>本文面向风电叶片前缘侵蚀监测，针对无纹理表面、背景运动和图像重叠有限等导致现有三维重建方法失效的问题，提出基于高分辨率图像的前缘三维重建方法。该方法在稀疏重建框架中融合单目深度估计与密集图像匹配，以提升重建精度和鲁棒性。
+◆在稀疏重建框架中引入单目深度估计与密集图像匹配，相比商业和开源稀疏三维重建软件，实验重投影误差至少降低38%。
+◆提出面向高斯泼溅的损失项，使密集重建无缺失斑块，同时保持精细表面细节。
+实验表明该方法能更准确稳健地重建叶片前缘，为侵蚀跟踪和维护成本控制提供支持。</td></tr>
 <tr><td>2026-12-01</td><td>Booster++: Structured Context Learning for Local Descriptor Enhancement<br><a href='http://arxiv.org/pdf/2612.01161'>论文</a></td><td>针对局部描述子在大视角与光照变化、重复纹理下区分性下降，且现有描述子增强方法上下文聚合过于简化的问题，论文提出轻量级增强器Booster++。
 ◆ 将局部特征组织为紧凑且图像自适应的上下文原语，并显式建模原语间交互，从而为描述子提供更丰富的结构化上下文。
 ◆ 利用特征到原语的关联，为每个描述子选择性检索最相关上下文，在不改变下游匹配流程的前提下提升描述子区分性。
@@ -9311,12 +9311,23 @@ CarMaker高保真仿真结果表明,在直道与弯道多种超车场景下,相�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='sensor-calibration'>Sensor Calibration (165篇)</h2>
+<h2 id='sensor-calibration'>Sensor Calibration (168篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-23</td><td>BevGAN: Generative Fisheye Cross-View Transformers<br><a href='http://arxiv.org/pdf/2612.39462'>论文</a></td><td>BevGAN针对IPM依赖刚性几何变换导致变高物体表示不准及环视拼接不自然的问题，提出几何引导的条件生成对抗网络。◆ 采用融合鱼眼相机标定与注意力机制的Transformer生成器，隐式建模跨视角几何变换。◆ 设计多尺度判别器以提升生成图像的保真度与质量。◆ 在合成停车和驾驶场景中较IPM取得PSNR +6.2dB、MS-SSIM +170%的提升，并优于现有跨视角图像生成方法。◆ 通过真实鱼眼图像上的零样本推理验证了模型的泛化能力。</td></tr>
+<tr><td>2026-12-23</td><td>What Makes a Good Harness for Robot-Use Agents?<br><a href='http://arxiv.org/pdf/2612.38661'>论文</a></td><td>本文提出机器人使用智能体的harness设计原则：程序应负责无法等待模型下一次回复的修正，难撤销动作则让模型借程序在执行前检查计划。作者构建Robo-Pi，一个在持久Python工作区中运行模型代码的简单可扩展harness，为研究良好harness提供共同基线。
+◆核心可在模型推理时调度控制器读取传感器并调整指令，实现模型调用间的实时纠偏。
+◆在执行运动命令前，程序可利用保存的深度图和相机标定检查规划路径碰撞。
+◆用纯文本技能指导检查选择，并允许程序把学习到的控制策略作为工具调用。
+在GPT-6.1 Sol高推理努力下，Robo-Pi在481个EFE Standard核心任务上成功率接近Codex，且每试次输入token减少48.8%。</td></tr>
+<tr><td>2026-12-23</td><td>Outlier Rejection for 3D Imaging Sonar via Isotonic Regression<br><a href='http://arxiv.org/pdf/2612.38246'>论文</a></td><td>本文针对水下3D成像声呐易受多径和旁瓣离群污染、现有方法依赖精确里程计或额外3D传感器的问题，提出一种仅利用单目RGB相机一致性的单视角声呐离群点剔除框架。
+◆设计同时可见于声呐与相机的定制标定板及圆心定位算法，实现鲁棒自动的声呐-相机外参标定，并将声呐点转换到相机坐标系。
+◆利用深度学习单目深度估计网络预测顺序一致的场景结构，为跨模态一致性提供依据。
+◆提出鲁棒保序回归模型，在离群点存在下将MDE值映射为度量声呐深度，并通过动态规划对离散化目标全局最优求解。
+仿真和真实泳池实验表明，该框架能够实现准确的外参标定和有效的离群点剔除。</td></tr>
 <tr><td>2026-12-22</td><td>FoVDet3D: Multi-Camera 3D Object Detection from UAVs without a Fixed 3D Output Region<br><a href='http://arxiv.org/pdf/2612.36624'>论文</a></td><td>FoVDet3D提出一种面向无人机多相机3D检测且不预先固定3D输出区域的方法，直接预测车辆3D框中心。
 ◆以每个查询预测中心在某相机中的图像投影及其相对参考平面的高度，并利用相机标定、姿态和高度沿视线确定3D中心，匹配与回归采用图像坐标和相对高度。
 ◆引入最终高分辨率特征细化阶段，调整预测图像点并按预测高度重新计算深度，显著改善远距离定位。
@@ -10478,12 +10489,37 @@ CarMaker高保真仿真结果表明,在直道与弯道多种超车场景下,相�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='robot-vlm'>Robot VLM (709篇)</h2>
+<h2 id='robot-vlm'>Robot VLM (713篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-23</td><td>Glassmaker: Reconstructing Complex Transparent Objects From Images<br><a href='http://arxiv.org/pdf/2612.39476'>论文</a></td><td>Glassmaker针对透明物体折射破坏直线多视图一致性、内部界面难推断及局部优化易陷入局部极小的问题，提出一种由粗到细的智能体重建方法，输出显式几何与材质的可编辑3D资产。
+◆ 采用轮廓重建初始化外表面，不依赖光度一致性，并用视觉语言模型智能体初始化内部结构与材料。
+◆ 由智能体提出低维几何和材料参数，进行全局优化以获得粗拟合，避免陷入局部极小。
+◆ 最后用光度损失局部优化网格顶点以细化细节，实现复杂透明物体的高保真重建。
+在大型数据集上，该方法相比最强基线PSNR提升2.26 dB，Chamfer距离降低5.7倍。</td></tr>
+<tr><td>2026-12-23</td><td>Fast-CogNav: Efficient Cognitive Process Modeling for Object Goal Navigation with LLMs<br><a href='http://arxiv.org/pdf/2612.38771'>论文</a></td><td>Fast-CogNav面向ObjectNav，在保留CogNav五状态认知导航框架的同时，系统降低感知、场景图构建与规划开销。
+◆ 提出BoxDet感知模块，结合BoxFusion几何框生成与多视角融合，并用Set-of-Box提示驱动本地视觉语言模型异步识别物体。
+◆ 复用融合后的物体语义与3D几何推断空间关系，并降低场景图更新频率，以减少重复视觉推理。
+◆ 采用残差认知规划，使LLM只关注场景图变化和近期导航历史，降低查询负担。
+◆ 引入置信度驱动的地标选择，在地标选择明确时避免额外LLM查询。
+实验显示HM3D上SR达77.3%、SPL达38.9%，MP3D和RoboTHOR具竞争力，单步处理时间从3.03秒降至0.81秒，加速3.74倍，并在两台实体机器人上验证实用性。</td></tr>
+<tr><td>2026-12-23</td><td>JevBot: Embodied Decision Models as Efficient Robot-Use Agents<br><a href='http://arxiv.org/pdf/2612.38446'>论文</a></td><td>本文提出JevBot，一种由无文本生成决策模型驱动的机器人使用代理，每轮通过一次前向传播回答关于机械臂下一关键帧的八个选择题，再由运动规划器执行。
+◆将机器人操作决策重构为关键帧选择题，避免长文本推理，实现每轮0.331秒的快速响应。
+◆提出机器人使用强化学习RURL，在示范关键帧监督训练后，利用仿真自采样和二元任务奖励学习无推理决策模型。
+◆在RLBench-18上达到59.1%成功率，并在真实机器人120次试验中成功100次且无需真实机器人数据。</td></tr>
+<tr><td>2026-12-23</td><td>Propose, then Execute: A Fine-Tuned VLM Navigator with a Lattice Map Executor for Human-Aware VLN<br><a href='http://arxiv.org/pdf/2612.38127'>论文</a></td><td>本文提出一种将路线理解与运动规划解耦的人感知视觉语言导航框架，由微调VLM导航器与地图执行器协同完成导航。
+◆导航器基于SimpleVLN初始化的Qwen3-VL-4B，仅负责理解指令并提出短距离移动建议。
+◆地图执行器融合机载RGB-D、智能体位姿、附近行人信息与学习到的碰撞风险，用lattice A*规划每个移动。
+◆训练时采用拒绝采样微调和GRPO，并将执行器置于训练闭环中以提升导航器建议的可执行性。
+在300个val_unseen情节上，仅加入地图执行器即将SimpleVLN局部得分从20.58提升至38.57，最终系统得分45.05，官方测试Track 2排名第五并通过复现检查。</td></tr>
+<tr><td>2026-12-23</td><td>RoamBench: What&#x27;s Next for VLMs in General Mobility Beyond Arrival?<br><a href='http://arxiv.org/pdf/2612.36406'>论文</a></td><td>RoamBench 提出面向自主配送与校园巡逻的长程移动闭环基准，用3D高斯泼溅重建90个真实场景，覆盖8类场地、逾95万平方米可步行空间和2720家标注商店。
+◆ 构建按用户指定内容划分的12个子任务与四类请求体系，覆盖从路线到勘察区域。
+◆ 设计可通行路线提交、基于自身记录的重访和固定路线回放等评测，检验VLM的长程导航与记忆能力。
+◆ 在26个场景对8个模型进行1755次运行，累计使用超35亿token、估算运行4900小时，并在共享测试框架下比较7个模型。
+结果显示最强模型无需导航微调即可到达远处目标，但7个模型均不能可靠处理全部四类请求；Astra与Argon单目标到店19/21，最短路线有效率75%与15%，Astra记忆重访仅7/15，最高平面图IoU为44.09%。</td></tr>
 <tr><td>2026-12-22</td><td>Frontier Models are Strong Closed-Loop Drivers<br><a href='http://arxiv.org/pdf/2612.37685'>论文</a></td><td>论文系统评估了GPT-6.2-Astra、Claude Fable 5.2等前沿通用VLM作为独立闭环驾驶智能体的能力，无需驾驶微调或架构修改。其通过自然语言接口将视觉观测与导航指令转化为目标速度和几何路径，并在CARLA的Bench2Drive与Fail2Drive上评测。
 ◆ 首次证明前沿通用VLM的闭环驾驶性能可与专用模型SimLingo相当，且对新场景泛化更强。
 ◆ 发现通用VLM在场景表示、相机配置和图像模态变化下保持较强性能，而SimLingo显著退化。
@@ -10506,11 +10542,6 @@ CarMaker高保真仿真结果表明,在直道与弯道多种超车场景下,相�
 ◆ 将解码megakernel扩展至双GPU，单步解码耗时4.6 ms，优于SGLang的8.2 ms。
 三者结合将LIBERO每次决策思考时间从18.2 s降至1.3 s，约达1 Hz，且半数决策低于0.75 s并保留完整思维链。
 论文发布完整流水线，可应用于任意开放VLM。</td></tr>
-<tr><td>2026-12-22</td><td>RoamBench: What&#x27;s Next for VLMs in General Mobility Beyond Arrival?<br><a href='http://arxiv.org/pdf/2612.36406'>论文</a></td><td>RoamBench 提出面向自主配送与校园巡逻的长程移动闭环基准，用3D高斯泼溅重建90个真实场景，覆盖8类场地、逾95万平方米可步行空间和2720家标注商店。
-◆ 构建按用户指定内容划分的12个子任务与四类请求体系，覆盖从路线到勘察区域。
-◆ 设计可通行路线提交、基于自身记录的重访和固定路线回放等评测，检验VLM的长程导航与记忆能力。
-◆ 在26个场景对8个模型进行1755次运行，累计使用超35亿token、估算运行4900小时，并在共享测试框架下比较7个模型。
-结果显示最强模型无需导航微调即可到达远处目标，但7个模型均不能可靠处理全部四类请求；Astra与Argon单目标到店19/21，最短路线有效率75%与15%，Astra记忆重访仅7/15，最高平面图IoU为44.09%。</td></tr>
 <tr><td>2026-12-22</td><td>ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting<br><a href='http://arxiv.org/pdf/2612.36391'>论文</a></td><td>ForceDuplex提出一种在运动与接触中同时融合语言、视觉和力反馈的全双工机器人操控代理，使新指令与接触证据可在执行中进入同一决策上下文。
 ◆ 设计语义—物理契约：VLM通过版本化、限时且可撤销的命令驱动快速本地控制器，实现生成中指令与力反馈交错。
 ◆ 支持可引用物体力历史的作用域目标修订，使代理能依据接触证据在线修正目标而非等待当前动作结束。
@@ -14987,13 +15018,18 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 提出TAO框架，将多假设跟踪的组合爆炸问题转化为批量化SE(2) Procrustes对齐，实现O(KN)严格实时的每帧执行复杂度。
 ◆ 揭示了5米微观尺度下几何一致性的固有盲区，明确界定10米宏观收敛盆地为幻觉检测的有效工作区间。
 ◆ 在零泄漏评估协议下，证明了多视图几何一致性可作为高效的失效安全滤波器，有效抑制过自信的误匹配。</td></tr>
-<tr><td>2026-09-18</td><td>Multi-viewpoint Geo-localization with Event Cameras<br><a href='http://arxiv.org/pdf/2609.21219'>论文</a> | <a href='https://github.com/AdamDHines/megaevent'>代码</a></td><td>本文提出面向视角变化的事件相机视觉位置识别系统MegaEvent，核心贡献是构建视角鲁棒的事件定位方案并开源代码。◆将五个大规模地理标注帧数据集经Image-to-Event转换为合成事件流，用于微调预训练事件视觉Transformer主干。◆采用多损失函数训练，使模型学习对视角变化鲁棒的场所识别特征。◆发布Springfield-Event-VPR数据集，包含3.7km步行路线、三种相机朝向、总长11.1km。在三个既有事件定位数据集上平均Recall@1达82%，较次优事件方法领先20个召回点，较直接用于事件帧的帧基VPR模型领先8至26点；在新数据集上较最强基线高9个召回点。</td></tr>
-<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>针对感知混叠与感知变化导致视觉SLAM位置识别不可靠、实时部署要求高精度低延迟的问题，论文提出受人类记忆与感知启发的HuMem-VPR并构建HuMemSLAM。
-◆提出双向语义位置识别机制，融合自下而上的感知证据与自上而下的上下文推理，实现高层地点理解。
-◆将HuMem-VPR与ORB-SLAM3集成，形成检索前端与几何后端协同的语义SLAM系统。
-◆设计兼顾高检索精度与低延迟的HuMem-VPR实现，并在真实图像和CARLA基准验证其效率优势。
-HuMem-VPR在真实图像基准取得最高综合检索精度、CARLA具竞争力，延迟较评估的SOTA VPR降低约2至3倍。
-HuMemSLAM在多个数据集族和在线实验中显著提升综合Recall@1，并减少提交几何后端的候选提案。</td></tr>
+<tr><td>2026-09-18</td><td>Multi-viewpoint Geo-localization with Event Cameras<br><a href='http://arxiv.org/pdf/2609.21219'>论文</a> | <a href='https://github.com/AdamDHines/megaevent'>代码</a></td><td>本文提出面向视角变化的事件相机视觉位置识别系统MegaEvent，旨在提升机器人定位对视角变化的鲁棒性。
+◆ 将五个大规模地理标签数据集经Image-to-Event转换为合成事件流，用于微调预训练事件视觉Transformer主干。
+◆ 采用多损失函数训练，使MegaEvent学习视角鲁棒的地点识别特征。
+◆ 在三个事件定位数据集上平均Recall@1达82%，较最佳事件方法高20个召回点，较直接用于事件帧的帧基VPR模型高8至26个召回点。
+◆ 发布Springfield-Event-VPR数据集，含3.7km步行路线、三种相机朝向、总长11.1km，MegaEvent较最强基线高9个召回点。
+代码已开源，支撑可复现研究。</td></tr>
+<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>本文提出受人类记忆与感知启发的HuMem-VPR，并将其集成到ORB-SLAM3形成HuMemSLAM，以应对感知混叠与感知变化下的鲁棒地点识别。
+◆利用自下而上感知证据与自上而下上下文推理的双向关系，实现高层地点理解。
+◆构建兼顾高检索精度与低延迟的语义VPR方法，在真实图像基准取得最高聚合检索精度、CARLA具竞争力，延迟约为所评估SOTA的1/2至1/3。
+◆将HuMem-VPR嵌入ORB-SLAM3，在多个数据集族和在线实验中显著提升integrated Recall@1，同时减少提交几何后端的候选提案。
+实验表明该方法在挑战性感知条件下兼顾鲁棒性、实时性与系统集成效益。
+整体贡献在于以类人记忆感知机制提升语义地点识别效率，并验证其对SLAM检索性能与后端负载的改进。</td></tr>
 <tr><td>2026-09-05</td><td>From Multi-Fisheye Sensing to Panoramic Perception: A Parallax-Aware Onboard Platform for Ultra-Low-Altitude UAVs<br><a href='http://arxiv.org/pdf/2609.02319'>论文</a> | <a href='https://github.com/DUNDAI1998/parallax-aware-uav-panorama.git'>代码</a></td><td>该论文针对超低空无人机在复杂近场环境下的全景感知需求,提出了一套从多鱼眼采集到视差感知全景重建的端到端机载平台,集成定制碳纤维机身、四个同步鱼眼相机、NVIDIA Jetson Orin NX 计算单元以及 GNSS 接收器,可在板上将四路鱼眼流融合为统一的 1280×640 等距柱状全景(ERP)接口。其核心方法是一种视差感知的全景生成流水线,为每个重叠区按内容自适应地选择投影深度,并结合受控拼接缝与光度融合,在精度与部署两个层面提供差异化配置。在基于 18 组野外序列、超过五万组四视图样本的评测中,精度配置相较固定深度将远场 P90 特征错位降低 41.6%,部署配置在 20 Hz 节奏下以 13.29 W 平均功耗稳定运行于 19.99 fps,八扇区 ERP 采样下白天视觉位置识别 Recall@5 达 90.8%。
 
 主要创新点如下:
@@ -15100,4 +15136,4 @@ HuMemSLAM在多个数据集族和在线实验中显著提升综合Recall@1，并
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
 ---
-> 更新于: 2026.12.23
+> 更新于: 2026.12.24
