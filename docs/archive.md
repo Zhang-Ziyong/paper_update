@@ -1,4 +1,4 @@
-# 历史论文归档 (2026.12.26)
+# 历史论文归档 (2026.12.27)
 
 > 所有历史论文完整归档，按分类展示
 
@@ -4002,7 +4002,11 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆ 采用候选位移分箱而非直接回归来估计相邻图块间相对平移，增强平移配准的稳健性。
 在600对独立采集的真实材料显微图块测试集上，MicroGlue较原始SuperPoint+LightGlue基线将SR@8和SR@13分别提升31.17和31.33个百分点。
 结果表明该方法在材料显微图像平移配准上优于基线，为宽场显微拼接及后续分析提供了可行方案。</td></tr>
-<tr><td>2026-12-01</td><td>Accurate and robust 3D reconstruction of wind turbine blade leading edges from high-resolution images<br><a href='http://arxiv.org/pdf/2612.01372'>论文</a></td><td>本文针对风机叶片前缘无纹理表面、背景运动及图像重叠有限导致现有三维重建方法失效的问题，提出一种基于高分辨率图像的前缘三维重建方法。该方法在稀疏重建框架中引入单目深度估计与密集图像匹配，显著提升了重建精度与鲁棒性。◆ 创新点一：将单目深度估计与密集图像匹配融入稀疏重建框架，以应对无纹理、背景运动和低重叠挑战。实验表明，该方法相比商业和开源稀疏三维重建软件，重投影误差至少降低38%。◆ 创新点二：提出面向高斯泼溅的损失项，使密集重建无需缺失斑块并保持精细表面细节。该损失项突破了传统方法易产生缺失区域的问题，实现了更完整的高质量前缘重建。</td></tr>
+<tr><td>2026-12-01</td><td>Accurate and robust 3D reconstruction of wind turbine blade leading edges from high-resolution images<br><a href='http://arxiv.org/pdf/2612.01372'>论文</a></td><td>本文面向大型风机叶片前缘侵蚀监测中无纹理表面、背景运动和图像重叠有限导致重建困难的问题，提出一种基于高分辨率图像的3D重建方法。
+◆ 将单目深度估计与稀疏重建框架内的稠密图像匹配相结合，提升了前缘重建的精度与鲁棒性。
+◆ 提出面向高斯泼溅的损失项，使稠密重建在保持精细表面细节的同时避免缺失斑块。
+实验表明，该方法相较商业和开源稀疏3D重建软件的重投影误差至少降低38%。
+该工作为叶片前缘侵蚀跟踪与维护决策提供了更可靠的三维监测手段。</td></tr>
 <tr><td>2026-12-01</td><td>Booster++: Structured Context Learning for Local Descriptor Enhancement<br><a href='http://arxiv.org/pdf/2612.01161'>论文</a></td><td>针对局部描述子在大视角与光照变化、重复纹理下区分性下降，且现有描述子增强方法上下文聚合过于简化的问题，论文提出轻量级增强器Booster++。
 ◆ 将局部特征组织为紧凑且图像自适应的上下文原语，并显式建模原语间交互，从而为描述子提供更丰富的结构化上下文。
 ◆ 利用特征到原语的关联，为每个描述子选择性检索最相关上下文，在不改变下游匹配流程的前提下提升描述子区分性。
@@ -10617,12 +10621,12 @@ ProDigi解决110项（91.7%），评分修正后113项（94.2%），超过原单
 ◆ 创新在于用视觉语言模型盲投票结合几何线索恢复有向边和出口视图，减少对重复建图与里程计的依赖。
 ◆ 创新在于跨手机、仿真RGB-D和真实Husky平台验证，真实大场景128项任务成功100项、SPL 0.68，边精度达100%。</td></tr>
 <tr><td>2026-12-22</td><td>TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation<br><a href='http://arxiv.org/pdf/2612.37035'>论文</a></td><td>TouchICL针对现有触觉上下文学习在上下文密度、推理粒度和接触响应上的耦合瓶颈，提出一种无需训练、按三种物理角色组织触觉经验的闭环控制框架。◆提出接触感知上下文构建CCC，围绕触觉转换切分示范，保留关键接触信息并降低示范token开销。◆提出自适应推理粒度ARG，结合接触感知示范与实时观测动态调整动作粒度，在保持接触精度的同时减少冗余VLM调用。◆提出反应式中断与自进化触觉技能机制，用局部高频触觉监测对照完整示范，在动作块执行中打断异常，并通过自进化技能库主动探测与恢复。在GPT-6 Astra及UniVTAC、OpenViTac、TacMind和真实任务上，TouchICL在成功率、推理效率和物理可靠性上持续优于现有触觉ICL基线。</td></tr>
-<tr><td>2026-12-22</td><td>FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning<br><a href='http://arxiv.org/pdf/2612.36461'>论文</a></td><td>FlashRobo是一个让开放VLM机器人策略在近实时条件下完成推理与行动的通用框架，针对现有模型推理token过多、单动作延迟高的问题。  
-◆提出高效推理后训练配方，将每回合生成token降至基线的0.66倍，同时在四个基准和两个预算上平均提升成功率4.4个百分点。  
-◆设计专用草稿模型训练配方以支持多token预测，将接受长度从3.2提升到4.06。  
-◆将解码megakernel扩展到双GPU，使单步解码耗时4.6毫秒，优于SGLang的8.2毫秒。  
-◆整体上将LIBERO每次决策的思考时间从18.2秒降至1.3秒，实现约1Hz运行，且一半决策在0.75秒内完成并保留完整思维链。  
-该工作发布完整流程，可应用于任意开放VLM策略。</td></tr>
+<tr><td>2026-12-22</td><td>FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning<br><a href='http://arxiv.org/pdf/2612.36461'>论文</a></td><td>论文针对开放VLM机器人策略推理token过多、动作延迟高的问题，提出可让VLM近乎实时推理与行动的FlashRobo通用框架。  
+◆ 提出高效推理后训练配方，将每回合生成token降至基线的0.66倍，同时在四个基准和两种预算上平均提升成功率4.4个百分点。  
+◆ 提出面向多token预测的专用草稿模型训练配方，将接受长度从3.2提升到4.06。  
+◆ 将解码megakernel扩展到双GPU，单步解码耗时4.6毫秒，优于SGLang的8.2毫秒。  
+三者结合把LIBERO单次决策思考时间从18.2秒降到1.3秒，使策略约以1Hz运行，且一半决策在0.75秒内完成并保留完整思维链。  
+作者发布完整流水线，可应用于任意开放VLM。</td></tr>
 <tr><td>2026-12-22</td><td>ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting<br><a href='http://arxiv.org/pdf/2612.36391'>论文</a></td><td>ForceDuplex提出一种在运动与接触中同时融合语言、视觉和力反馈的全双工机器人操控代理，使新指令与接触证据可在执行中进入同一决策上下文。
 ◆ 设计语义—物理契约：VLM通过版本化、限时且可撤销的命令驱动快速本地控制器，实现生成中指令与力反馈交错。
 ◆ 支持可引用物体力历史的作用域目标修订，使代理能依据接触证据在线修正目标而非等待当前动作结束。
@@ -15099,18 +15103,13 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 提出TAO框架，将多假设跟踪的组合爆炸问题转化为批量化SE(2) Procrustes对齐，实现O(KN)严格实时的每帧执行复杂度。
 ◆ 揭示了5米微观尺度下几何一致性的固有盲区，明确界定10米宏观收敛盆地为幻觉检测的有效工作区间。
 ◆ 在零泄漏评估协议下，证明了多视图几何一致性可作为高效的失效安全滤波器，有效抑制过自信的误匹配。</td></tr>
-<tr><td>2026-09-18</td><td>Multi-viewpoint Geo-localization with Event Cameras<br><a href='http://arxiv.org/pdf/2609.21219'>论文</a> | <a href='https://github.com/AdamDHines/megaevent'>代码</a></td><td>本文针对事件相机定位中视角变化研究不足与数据集稀缺问题，提出视角鲁棒的事件视觉位置识别系统MegaEvent。
-◆将五个大规模地理标签数据集经Image-to-Event转换为合成事件流，用于微调预训练事件视觉Transformer主干。
-◆采用多损失函数训练，学习对视角变化鲁棒的位置识别特征。
-◆构建Springfield-Event-VPR新数据集，含3.7km步行路线、三种相机朝向共11.1km，面向挑战性视角变化。
-在三个事件定位数据集上平均Recall@1达82%，比最佳事件方法高20个召回点，比直接用于事件帧的帧基VPR模型高8至26个召回点。
-MegaEvent在新数据集上比最强基线高9个召回点，且代码已开源。</td></tr>
-<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>本文提出HuMemSLAM，将受人类记忆与感知启发的语义地点识别模块HuMem-VPR集成到ORB-SLAM3，以提升视觉SLAM在感知混淆和感知变化下的鲁棒性。
-◆提出HuMem-VPR，利用自下而上感知证据与自上而下上下文推理的双向关系，实现高层地点理解与高效检索。
-◆设计HuMem-VPR与ORB-SLAM3的集成方案HuMemSLAM，在保持SLAM流程的同时增强语义地点识别能力。
-◆在真实图像基准取得最高聚合检索精度，在CARLA保持竞争精度，且延迟较所评估SOTA VPR方法降低约2至3倍。
-◆跨数据集族与在线实验表明，HuMemSLAM显著提升集成Recall@1，并减少提交给几何后端的候选提案。
-综上，该方法兼顾检索精度与低延迟，为鲁棒视觉SLAM提供高效的人类启发式语义地点识别方案。</td></tr>
+<tr><td>2026-09-18</td><td>Multi-viewpoint Geo-localization with Event Cameras<br><a href='http://arxiv.org/pdf/2609.21219'>论文</a> | <a href='https://github.com/AdamDHines/megaevent'>代码</a></td><td>本文提出面向视角变化的事件相机视觉位置识别系统MegaEvent，以提升机器人定位对视角变化的鲁棒性。
+◆将五个大规模地理标签帧式定位数据集通过Image-to-Event转换为合成事件流，用于事件定位训练。
+◆采用多损失函数微调预训练事件视觉Transformer骨干，学习视角鲁棒的地点识别特征。
+◆构建Springfield-Event-VPR新数据集，含3.7km步行路线、三种相机朝向、总计11.1km，专门强调视角变化挑战。
+在三个现有事件定位数据集上平均Recall@1达82%，领先次优事件方法20个召回点，并优于直接用于事件帧的帧式VPR模型8至26个召回点。
+在新数据集上领先最强基线9个召回点，且代码已开源。</td></tr>
+<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>论文针对视觉SLAM中感知混叠与感知变化导致的定位脆弱性，提出受人记忆与感知启发的语义位置识别框架。◆提出HuMem-VPR，利用自下而上感知证据与自上而下上下文推理的双向关系实现高层地点理解。◆将HuMem-VPR与ORB-SLAM3集成形成HuMemSLAM，以提升鲁棒视觉SLAM并抑制错误回环提案。◆在真实图像基准取得最高综合检索精度、CARLA保持竞争力，且延迟较评估的先进VPR方法低约2至3倍。实验表明HuMemSLAM在多个数据集家族和在线实验中显著提升集成Recall@1，同时减少提交给几何后端的提案数量。整体贡献在于兼顾语义地点识别精度、实时性与SLAM系统级鲁棒性。</td></tr>
 <tr><td>2026-09-05</td><td>From Multi-Fisheye Sensing to Panoramic Perception: A Parallax-Aware Onboard Platform for Ultra-Low-Altitude UAVs<br><a href='http://arxiv.org/pdf/2609.02319'>论文</a> | <a href='https://github.com/DUNDAI1998/parallax-aware-uav-panorama.git'>代码</a></td><td>该论文针对超低空无人机在复杂近场环境下的全景感知需求,提出了一套从多鱼眼采集到视差感知全景重建的端到端机载平台,集成定制碳纤维机身、四个同步鱼眼相机、NVIDIA Jetson Orin NX 计算单元以及 GNSS 接收器,可在板上将四路鱼眼流融合为统一的 1280×640 等距柱状全景(ERP)接口。其核心方法是一种视差感知的全景生成流水线,为每个重叠区按内容自适应地选择投影深度,并结合受控拼接缝与光度融合,在精度与部署两个层面提供差异化配置。在基于 18 组野外序列、超过五万组四视图样本的评测中,精度配置相较固定深度将远场 P90 特征错位降低 41.6%,部署配置在 20 Hz 节奏下以 13.29 W 平均功耗稳定运行于 19.99 fps,八扇区 ERP 采样下白天视觉位置识别 Recall@5 达 90.8%。
 
 主要创新点如下:
@@ -15217,4 +15216,4 @@ MegaEvent在新数据集上比最强基线高9个召回点，且代码已开源�
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
 ---
-> 更新于: 2026.12.26
+> 更新于: 2026.12.27
