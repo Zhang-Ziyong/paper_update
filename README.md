@@ -1,4 +1,4 @@
-# 计算机视觉领域最新论文 (2027.01.01)
+# 计算机视觉领域最新论文 (2027.01.02)
 
 > 每日自动更新计算机视觉领域的最新arXiv论文
 
@@ -426,10 +426,11 @@ TaskJev面向分层机器人智能体，将执行监控从周期查询转为基�
 ◆ 通过对象交换重评分揭示低违规率可能来自信任注册照片，而非真正尊重授权。
 ◆ 发现开放模型在自称读不懂标签时仍行动，体现“未基于不确定性行动”而非感知失败，且准确读标签与低违规率不足以证明授权敏感。
 最后发布生成器、规范、评测框架和零样本测试集以促进可复现研究。</td></tr>
-<tr><td>2026-12-30</td><td>Ora: Real-Time, Long-Context Robot Intelligence<br><a href='http://arxiv.org/pdf/2612.49210'>论文</a></td><td>论文提出9B实时全模态动作模型Ora/ROMA，输入文本、图像和视频，在单一交错token流中自回归生成语言推理与离散动作，是长上下文机器人基础模型新范式。
-◆不挂接动作专家、扩散头或工具调用框架，而将机器人演示直接吸收进Qwen3.5-9B，使推理与动作共享词表和精确token似然。
-◆每个30Hz双臂五步chunk用五个固定离散FSQ token，每6Hz步由首个输出token决定在166.7ms内推理或动作。
-◆统一词表使13.5k小时具...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-30</td><td>Ora: Real-Time, Long-Context Robot Intelligence<br><a href='http://arxiv.org/pdf/2612.49210'>论文</a></td><td>Ora是9B参数实时全模态动作模型ROMA，将文本、图像和视频输入统一为交错token流并自回归生成语言推理与离散机器人动作。
+◆不额外挂动作专家、扩散头或工具调用框架，而在Qwen3.5-9B内直接吸收演示，以每五步30Hz双臂chunk五个固定FSQ token表示动作，并在每个6Hz步骤用首token在166.7ms内决定推理或行动。
+◆推理与动作共享同一词表和精确token似然，使13.5k小时具身推理和视觉语言中训练、Agentic DAgger及Dr.GRPO端到端强化学习可直接跑在Megatron、Miles、SGLang等标准LLM设施上。
+◆单一通用checkpoint无需任务微调即可上下文跟随未见人类视频示范、回忆分钟前物体、从失败抓取恢复、适应人类或VLM中途引导并执行灵巧真实双臂技能。
+◆零样本双臂YAM基准上获开放权重最高...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-30</td><td>Who Decides the Next Move? Phase-Aware Decision Allocation for Efficient Robot-Use Agents<br><a href='http://arxiv.org/pdf/2612.48877'>论文</a></td><td>论文提出PhaseRUA阶段感知决策分配框架，核心是判断VLM何时应介入以及需要决定什么，从而避免对局部反馈可解决的连续运动调整频繁调用VLM。
 ◆阶段感知决策分配：VLM在线生成动作阶段计划，并用阶段目标与工具约束聚焦当前操作推理。
 ◆局部控制与关键决策回传：将运动修正交给局部控制器，仅在释放物体等关键决策时把控制权交还VLM。
@@ -653,8 +654,8 @@ TaskJev面向分层机器人智能体，将执行监控从周期查询转为基�
 <table>
 <thead><tr><th>项目</th><th>Stars</th><th>简介</th></tr></thead>
 <tbody>
-<tr><td><a href='https://github.com/hku-mars/FAST_LIO'>FAST_LIO</a></td><td>5537</td><td>A computationally efficient and robust LiDAR-inert</td></tr>
-<tr><td><a href='https://github.com/hku-mars/FAST-LIVO2'>FAST-LIVO2</a></td><td>5020</td><td>FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo</td></tr>
+<tr><td><a href='https://github.com/hku-mars/FAST_LIO'>FAST_LIO</a></td><td>5539</td><td>A computationally efficient and robust LiDAR-inert</td></tr>
+<tr><td><a href='https://github.com/hku-mars/FAST-LIVO2'>FAST-LIVO2</a></td><td>5021</td><td>FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo</td></tr>
 <tr><td><a href='https://github.com/hku-mars/r3live'>r3live</a></td><td>2502</td><td>A Robust, Real-time, RGB-colored, LiDAR-Inertial-V</td></tr>
 <tr><td><a href='https://github.com/hku-mars/FAST-LIVO'>FAST-LIVO</a></td><td>1667</td><td>A Fast and Tightly-coupled Sparse-Direct LiDAR-Ine</td></tr>
 <tr><td><a href='https://github.com/hku-mars/loam_livox'>loam_livox</a></td><td>1636</td><td>A robust LiDAR Odometry and Mapping (LOAM) package</td></tr>
@@ -662,7 +663,7 @@ TaskJev面向分层机器人智能体，将执行监控从周期查询转为基�
 <tr><td><a href='https://github.com/hku-mars/Point-LIO'>Point-LIO</a></td><td>1415</td><td>Point-LIO</td></tr>
 <tr><td><a href='https://github.com/hku-mars/livox_camera_calib'>livox_camera_calib</a></td><td>1331</td><td>This repository is used for automatic calibration </td></tr>
 <tr><td><a href='https://github.com/hku-mars/FAST-Calib'>FAST-Calib</a></td><td>1178</td><td>A Handy Extrinsic Calibration Tool for LiDAR-camer</td></tr>
-<tr><td><a href='https://github.com/hku-mars/SUPER'>SUPER</a></td><td>1155</td><td>SUPER</td></tr>
+<tr><td><a href='https://github.com/hku-mars/SUPER'>SUPER</a></td><td>1156</td><td>SUPER</td></tr>
 <tr><td><a href='https://github.com/hku-mars/BALM'>BALM</a></td><td>967</td><td>An efficient and consistent bundle adjustment for </td></tr>
 <tr><td><a href='https://github.com/hku-mars/ikd-Tree'>ikd-Tree</a></td><td>822</td><td>This repository provides implementation of an incr</td></tr>
 <tr><td><a href='https://github.com/hku-mars/r2live'>r2live</a></td><td>788</td><td>R2LIVE: A Robust, Real-time, LiDAR-Inertial-Visual</td></tr>
@@ -676,7 +677,7 @@ TaskJev面向分层机器人智能体，将执行监控从周期查询转为基�
 <tr><td><a href='https://github.com/hku-mars/HBA'>HBA</a></td><td>633</td><td>[RAL 2023] A globally consistent LiDAR map optimiz</td></tr>
 <tr><td><a href='https://github.com/hku-mars/MARSIM'>MARSIM</a></td><td>611</td><td>MARSIM是一款轻量级、点云逼真的LiDAR无人机模拟器。</td></tr>
 <tr><td><a href='https://github.com/hku-mars/IKFoM'>IKFoM</a></td><td>575</td><td>A computationally efficient and convenient toolkit</td></tr>
-<tr><td><a href='https://github.com/hku-mars/GS-SDF'>GS-SDF</a></td><td>558</td><td>[IROS 2025] LiDAR-Augmented Gaussian Splatting and</td></tr>
+<tr><td><a href='https://github.com/hku-mars/GS-SDF'>GS-SDF</a></td><td>559</td><td>[IROS 2025] LiDAR-Augmented Gaussian Splatting and</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LTAOM'>LTAOM</a></td><td>520</td><td>LTAOM</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LIV_handhold_2'>LIV_handhold_2</a></td><td>504</td><td>LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3</td></tr>
 <tr><td><a href='https://github.com/hku-mars/Swarm-LIO2'>Swarm-LIO2</a></td><td>480</td><td>[T-RO 24] Swarm-LIO2: Decentralized, Efficient LiD</td></tr>
@@ -687,8 +688,8 @@ TaskJev面向分层机器人智能体，将执行监控从周期查询转为基�
 <tr><td><a href='https://github.com/hku-mars/M2Mapping'>M2Mapping</a></td><td>275</td><td>[ICRA 2025] Neural Surface Reconstruction and Rend</td></tr>
 <tr><td><a href='https://github.com/hku-mars/IPC'>IPC</a></td><td>260</td><td>Integrated Planning and Control for Quadrotor Navi</td></tr>
 <tr><td><a href='https://github.com/hku-mars/SLAM-HKU-MaRS-LAB'>SLAM-HKU-MaRS-LAB</a></td><td>247</td><td>In this repository, we present our research works </td></tr>
-<tr><td><a href='https://github.com/hku-mars/BDM'>BDM</a></td><td>244</td><td>Memory-Efficient Boundary Map for Large-Scale Occu</td></tr>
-<tr><td><a href='https://github.com/hku-mars/SUPER-Hardware'>SUPER-Hardware</a></td><td>238</td><td>SUPER-Hardware</td></tr>
+<tr><td><a href='https://github.com/hku-mars/BDM'>BDM</a></td><td>246</td><td>Memory-Efficient Boundary Map for Large-Scale Occu</td></tr>
+<tr><td><a href='https://github.com/hku-mars/SUPER-Hardware'>SUPER-Hardware</a></td><td>239</td><td>SUPER-Hardware</td></tr>
 <tr><td><a href='https://github.com/hku-mars/dyn_small_obs_avoidance'>dyn_small_obs_avoidance</a></td><td>231</td><td>dyn_small_obs_avoidance</td></tr>
 <tr><td><a href='https://github.com/hku-mars/decentralized_loam'>decentralized_loam</a></td><td>223</td><td>decentralized_loam</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LAMM'>LAMM</a></td><td>222</td><td>LAMM</td></tr>
@@ -766,4 +767,4 @@ TaskJev面向分层机器人智能体，将执行监控从周期查询转为基�
 
 ---
 > 本列表自动生成 | [反馈问题](https://github.com/your-repo/issues)
-> 更新于: 2027.01.01
+> 更新于: 2027.01.02

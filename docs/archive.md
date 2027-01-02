@@ -1,4 +1,4 @@
-# 历史论文归档 (2027.01.01)
+# 历史论文归档 (2027.01.02)
 
 > 所有历史论文完整归档，按分类展示
 
@@ -9580,17 +9580,16 @@ ProDigi解决110项（91.7%），评分修正后113项（94.2%），超过原单
 ◆五种方法校正后弯曲收敛至中位数0.02度内（除一方法两单元），七个单元中六个在留出序列验证达0.02度；KITTI原始记录五方法零点为0.185至0.203度，留出为0.200度。
 ◆在有水平参考的留出序列上，校正使116/118个方法-序列对弯曲减小、90/119个绝对位置误差降低超3%（9个升高），垂直误差减半。
 ◆发布校正参数及可写回校正记录的开源工具。</td></tr>
-<tr><td>2026-12-20</td><td>Joint Global Camera Calibration and Gravity Refinement from Learned Priors<br><a href='http://arxiv.org/pdf/2612.33626'>论文</a></td><td>本文提出一种结构无关的前端，在SfM建轨与三角化前联合约束标定、重力和相对位姿的一致性，以缓解全局流程中共享标定偏差的放大问题。
-◆将投影径向形状与欧氏焦距尺度分离，改善焦距与径向畸变耦合下的条件性。
-◆利用重力将度量相对旋转降为偏航，并以不确定性加权先验替代硬约束。
-◆明确场景尺度、多相机外参和绝对相机位置仍留给下游重建处理。
-在六个覆盖透视、鱼眼和多相机影像的数据集上，该方法将GeoCalib重力不一致降低46-77%，在五个数据集取得最低全模型标定误差，并改善增量、全局和重力对齐SfM。</td></tr>
-<tr><td>2026-12-17</td><td>SAM-FoundationX: An Open-Source, End-to-End Perception Pipeline for Millimetre-Accurate Zero-Shot 6-DoF Pose Estimation<br><a href='http://arxiv.org/pdf/2612.29622'>论文</a></td><td>SAM-FoundationX提出一套开源、端到端的CAD-based 6-DoF物体姿态估计感知流水线，面向零件目录、相机配置和视觉条件可变的机器人工作单元，无需对目标物体进行神经网络微调。
-◆ 将文本提示分割、立体深度与姿态配准等预训练模型系统集成，在固定预训练网络的前提下实现零样本6-DoF位姿估计。
-◆ 采用SAM 3生成文本提示实例候选，并由FoundationPose将每个候选与CAD模型配准，形成可扩展的候选生成—配准流程。
-◆ 通过FoundationStereo的可行性感知立体对选择提供度量深度，同时兼容已有实测深度输入，增强不同传感配置下的部署适应性。
-◆ 引入几何反馈机制连接各阶段，包括可选CAD引导重分割、基于渲染的候选排序和跨视图姿态融合，以提升候选选择与位姿一致性。
-在BOP数据集和真实AgileX Piper机械臂的相机标定与抓取放置流程中验证了流水线，并讨论了组件集成、标定、候选选择及位姿接入机器人系统的影响与要求。</td></tr>
+<tr><td>2026-12-20</td><td>Joint Global Camera Calibration and Gravity Refinement from Learned Priors<br><a href='http://arxiv.org/pdf/2612.33626'>论文</a></td><td>论文针对全局SfM中标定与重力先验缺失或不一致的问题，提出联合全局相机标定与重力细化的无结构前端。它在建轨和三角化前强制标定、重力与相对位姿一致，避免共享标定偏差在全局边中放大。
+◆ 将投影径向形状与欧氏焦距尺度分离，缓解焦距与径向畸变歧义并改善优化条件。
+◆ 用重力将度量相对旋转约束为偏航，并以不确定性加权先验而非硬约束融合学习先验。
+◆ 形成不依赖场景结构的联合优化前端，使单图预测在重叠视图间保持一致。
+在六个透视、鱼眼和多相机数据集上，重力不一致降低46-77%，五个数据集全模型标定误差最低，并提升增量、全局及重力对齐SfM。</td></tr>
+<tr><td>2026-12-17</td><td>SAM-FoundationX: An Open-Source, End-to-End Perception Pipeline for Millimetre-Accurate Zero-Shot 6-DoF Pose Estimation<br><a href='http://arxiv.org/pdf/2612.29622'>论文</a></td><td>本文提出开源端到端感知流水线SAM-FoundationX，面向CAD模型驱动的零样本6-DoF物体位姿估计，无需对目标物体进行神经网络微调。
+◆ 集成SAM 3文本提示实例提议与FoundationPose候选配准，并以CAD引导重分割、渲染候选排序和跨视角位姿融合构成几何反馈闭环。
+◆ 针对标定多视角RGB输入，利用FoundationStereo通过可行性感知立体对选择提供度量深度，同时支持使用实测深度。
+◆ 通过数据集特定配置暴露传感与候选选择参数，在保持预训练网络固定的前提下适配不同部署场景。
+◆ 在BOP多数据集及真实AgileX Piper机械臂标定与抓取放置流程中验证，分析组件集成、标定和提议选择对应用感知的影响及机器人系统衔接要求。</td></tr>
 <tr><td>2026-12-16</td><td>Learn Your Geometry: Camera Geometry-Aware Multi-View Transformers for View-Robust Robot Imitation Policies<br><a href='http://arxiv.org/pdf/2612.26913'>论文</a></td><td>本文提出Cam-GRIP，一种相机几何感知的多视图机器人模仿策略，用于提升相机配置变化下的视角泛化能力。
 ◆提出相对投影相机编码机制，利用标定内参和外参编码相机视锥间的投影关系。
 ◆将该编码融入多视图Transformer编码器，通过调制自注意力促进几何一致的跨视角特征聚合。
@@ -10775,10 +10774,11 @@ TaskJev面向分层机器人智能体，将执行监控从周期查询转为基�
 ◆ 通过对象交换重评分揭示低违规率可能来自信任注册照片，而非真正尊重授权。
 ◆ 发现开放模型在自称读不懂标签时仍行动，体现“未基于不确定性行动”而非感知失败，且准确读标签与低违规率不足以证明授权敏感。
 最后发布生成器、规范、评测框架和零样本测试集以促进可复现研究。</td></tr>
-<tr><td>2026-12-30</td><td>Ora: Real-Time, Long-Context Robot Intelligence<br><a href='http://arxiv.org/pdf/2612.49210'>论文</a></td><td>论文提出9B实时全模态动作模型Ora/ROMA，输入文本、图像和视频，在单一交错token流中自回归生成语言推理与离散动作，是长上下文机器人基础模型新范式。
-◆不挂接动作专家、扩散头或工具调用框架，而将机器人演示直接吸收进Qwen3.5-9B，使推理与动作共享词表和精确token似然。
-◆每个30Hz双臂五步chunk用五个固定离散FSQ token，每6Hz步由首个输出token决定在166.7ms内推理或动作。
-◆统一词表使13.5k小时具...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-30</td><td>Ora: Real-Time, Long-Context Robot Intelligence<br><a href='http://arxiv.org/pdf/2612.49210'>论文</a></td><td>Ora是9B参数实时全模态动作模型ROMA，将文本、图像和视频输入统一为交错token流并自回归生成语言推理与离散机器人动作。
+◆不额外挂动作专家、扩散头或工具调用框架，而在Qwen3.5-9B内直接吸收演示，以每五步30Hz双臂chunk五个固定FSQ token表示动作，并在每个6Hz步骤用首token在166.7ms内决定推理或行动。
+◆推理与动作共享同一词表和精确token似然，使13.5k小时具身推理和视觉语言中训练、Agentic DAgger及Dr.GRPO端到端强化学习可直接跑在Megatron、Miles、SGLang等标准LLM设施上。
+◆单一通用checkpoint无需任务微调即可上下文跟随未见人类视频示范、回忆分钟前物体、从失败抓取恢复、适应人类或VLM中途引导并执行灵巧真实双臂技能。
+◆零样本双臂YAM基准上获开放权重最高...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-30</td><td>Who Decides the Next Move? Phase-Aware Decision Allocation for Efficient Robot-Use Agents<br><a href='http://arxiv.org/pdf/2612.48877'>论文</a></td><td>论文提出PhaseRUA阶段感知决策分配框架，核心是判断VLM何时应介入以及需要决定什么，从而避免对局部反馈可解决的连续运动调整频繁调用VLM。
 ◆阶段感知决策分配：VLM在线生成动作阶段计划，并用阶段目标与工具约束聚焦当前操作推理。
 ◆局部控制与关键决策回传：将运动修正交给局部控制器，仅在释放物体等关键决策时把控制权交还VLM。
@@ -15530,17 +15530,17 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 由于存活权重幅度接近均匀，神经元打分简化为匹配突触的整数计数，而非加权求和，从而降低单查询延迟。
 ◆ 该稀疏计算规模小到可常驻CPU片上高速缓存，支持低延迟执行。
 在三个事件VPR基准上，该方法召回超过LENS，延迟降低5.5至6.2倍至数十微秒，并匹配稠密版本和SAD基线召回，同时读取权重少10倍，表明事件输入与学习权重的稀疏性已可用于传统处理器低延迟推理。</td></tr>
-<tr><td>2026-10-07</td><td>Fast and Robust Teach-and-Repeat Navigation Using MixVPR Visual Place Recognition*<br><a href='http://arxiv.org/pdf/2610.09631'>论文</a></td><td>本文针对现有深度学习 teach-and-repeat 导航计算量大、实际部署受限的问题，提出了基于 MixVPR 视觉地点识别的新型导航系统。该系统面向长期移动机器人导航，可在非结构化和动态环境中完成定位与重复路径跟踪。  
-◆ 将现代视觉地点识别方法 MixVPR 引入 teach-and-repeat 框架，实现快速且鲁棒的视觉定位。  
-◆ 在保持与先进系统相当的导航精度和鲁棒性同时，显著降低计算与硬件需求。  
-◆ 通过真实室内外环境测试验证了系统的通用性，使其适合多种机器人平台和实际应用。  
-实验表明，该系统兼具高精度、强鲁棒性和低部署门槛，为实用化 teach-and-repeat 导航提供了高效方案。</td></tr>
-<tr><td>2026-09-28</td><td>MarsLab: A Martian Rover Simulator for Planetary Rover Autonomous Navigation<br><a href='http://arxiv.org/pdf/2609.34702'>论文</a> | <a href='https://kimhoyun-robotair.github.io/MarsLab/'>代码</a></td><td>MarsLab是面向火星车自主导航的开源ROS2原生模拟器，用于在部署前研究非结构化地形、光照变化、大气尘埃和通信受限等条件。  
-◆ 它将HiRISE衍生地形与程序化地形结合，并支持岩石、陨石坑、太阳光照和大气尘埃等参数化定制。  
-◆ 它在NVIDIA Isaac Sim中运行毅力号级火星车，并通过标准ROS2话题发布RGB、深度、RGB-D点云、LiDAR、IMU、轮式里程计和GT位姿。  
-◆ 它提供统一SLAM基准，覆盖不同传感模态、尘埃水平、场景几何和路线长度。  
-◆ 它提供VPR基准，在重复火星基地遍历中考察光照与尘埃变化下的地点识别。  
-最后，它用共享GT轨迹在同一模拟器中比较轨迹级估计与图像级地点识别，并开源项目页面。</td></tr>
+<tr><td>2026-10-07</td><td>Fast and Robust Teach-and-Repeat Navigation Using MixVPR Visual Place Recognition*<br><a href='http://arxiv.org/pdf/2610.09631'>论文</a></td><td>本文提出一种基于MixVPR视觉位置识别的快速鲁棒teach-and-repeat导航系统，用于缓解现有深度学习方案计算量大、硬件要求高的问题。系统面向长期移动机器人导航，可在非结构化和动态环境中运行。
+◆ 采用MixVPR构建高效teach-and-repeat导航流程，降低计算与硬件需求。
+◆ 在真实室内外环境中验证系统性能，证明其鲁棒性和导航精度可与先进系统相当。
+◆ 以更低硬件门槛提升对不同机器人平台和实际应用的适用性。
+整体而言，该工作实现了效率、鲁棒性与导航精度的平衡，为资源受限平台提供了实用方案。</td></tr>
+<tr><td>2026-09-28</td><td>MarsLab: A Martian Rover Simulator for Planetary Rover Autonomous Navigation<br><a href='http://arxiv.org/pdf/2609.34702'>论文</a> | <a href='https://kimhoyun-robotair.github.io/MarsLab/'>代码</a></td><td>MarsLab是面向火星车自主导航的开源ROS2原生模拟器，用于研究非结构化地形、光照变化、沙尘和通信受限下的算法开发。
+◆将HiRISE派生地形与程序化地形结合，支持岩石、陨石坑、太阳光照和大气尘埃参数化配置，并在NVIDIA Isaac Sim中运行Perseverance级火星车模型。
+◆通过标准ROS2话题统一发布RGB、深度、RGB-D点云、LiDAR、IMU、轮式里程计和真值位姿等多模态数据。
+◆提供覆盖多传感模态、沙尘水平、场景几何和路线长度的SLAM基准，用于轨迹级估计比较。
+◆提供火星基地重复穿越下光照与沙尘变化的VPR基准，用于图像级地点识别比较。
+论文用SLAM和VPR基准验证了受控场景变化与共享真值轨迹在同一模拟器中比较轨迹级估计和图像级地点识别的能力，并开源项目页面。</td></tr>
 <tr><td>2026-09-23</td><td>Geometry-Conditioned Visual Place Recognition in Natural Environments<br><a href='http://arxiv.org/pdf/2609.27370'>论文</a></td><td>本文提出面向自然环境的视觉地点识别方法，利用几何结构比视觉外观更持久的特性，应对重复植被、稀疏地标和显著视角变化。
 ◆ 提出Depth-Aware Distillation，用几何基础模型推断几何并条件化视觉基础模型的token表示，且无需深度传感器。
 ◆ 不把几何作为额外输入模态，而是将图像对齐深度投影到VFM token空间，通过通道式几何条件调制视觉表示。
@@ -15675,4 +15675,4 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
 ---
-> 更新于: 2027.01.01
+> 更新于: 2027.01.02
